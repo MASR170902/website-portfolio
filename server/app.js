@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 import bcrypt from 'bcryptjs';
 import dotenv from 'dotenv';
 import express from 'express';
@@ -14,12 +15,15 @@ import {
   createDatabase,
   deleteContentItem,
   listContent,
-  updateContentItem
+  reorderContentItems,
+  updateContentItem,
+  updateSiteContent
 } from './database.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 dotenv.config({ path: path.join(ROOT, '.env'), quiet: true });
-const VALID_TYPES = new Set(['projects', 'experiences', 'certificates']);
+const VALID_TYPES = new Set(['projects', 'experiences', 'expertises', 'certificates']);
+const VALID_EXPERTISE_ICONS = new Set(['server', 'network', 'terminal', 'activity', 'cpu', 'shield']);
 const ID_PATTERN = /^[a-zA-Z0-9_-]{1,100}$/;
 const FILE_SIGNATURES = {
   'application/pdf': (buffer) => buffer.subarray(0, 5).toString('ascii') === '%PDF-',
@@ -137,18 +141,25 @@ function validateUrl(value, field, { required = false } = {}) {
 function validateAssetPath(value, field, { required = false } = {}) {
   const result = optionalText(value, field, 2048);
   if (!result && required) throw new Error(`${field} is required.`);
-  if (
-    result &&
-    !/^\/(?:uploads|certificates)\/[a-zA-Z0-9._-]+$/.test(result) &&
-    !/^https?:\/\//i.test(result)
-  ) {
+  if (!result) return result;
+  if (result.includes('..')) {
     throw new Error(`${field} must point to an uploaded asset or a certificate file.`);
   }
-  return result;
+  if (/^\/(?:uploads|certificates)\/[a-zA-Z0-9._-]+$/.test(result)) {
+    return result;
+  }
+  if (/^https?:\/\//i.test(result)) {
+    return validateUrl(result, field, { required });
+  }
+  throw new Error(`${field} must point to an uploaded asset or a certificate file.`);
 }
 
-function validateImagePath(value, field) {
-  const result = validateAssetPath(value, field);
+function validateImagePath(value, field, { allowDefaultPortrait = false } = {}) {
+  const trimmed = optionalText(value, field, 2048);
+  if (allowDefaultPortrait && (trimmed === './profil.webp' || trimmed === '/profil.webp')) {
+    return trimmed;
+  }
+  const result = validateAssetPath(trimmed, field);
   if (
     result &&
     /^\/(?:uploads|certificates)\//.test(result) &&
@@ -164,6 +175,114 @@ function stringArray(value, field, maxItems, maxLength) {
     throw new Error(`${field} must be a list with no more than ${maxItems} entries.`);
   }
   return value.map((item, index) => requiredText(item, `${field} item ${index + 1}`, maxLength));
+}
+
+function optionalStringArray(value, field, maxItems, maxLength) {
+  if (value === undefined || value === null) return [];
+  return stringArray(value, field, maxItems, maxLength);
+}
+
+function validateEmailAddress(value, field) {
+  const result = requiredText(value, field, 160);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(result)) {
+    throw new Error(`${field} must be a valid email address.`);
+  }
+  return result;
+}
+
+function validateSitePayload(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new Error('Site content must be a JSON object.');
+  }
+  const hero = input.hero;
+  const about = input.about;
+  const headers = input.headers;
+  const contact = input.contact;
+  if (!hero || typeof hero !== 'object' || Array.isArray(hero)) throw new Error('Hero section is required.');
+  if (!about || typeof about !== 'object' || Array.isArray(about)) throw new Error('About section is required.');
+  if (!headers || typeof headers !== 'object' || Array.isArray(headers)) throw new Error('Section headers are required.');
+  if (!contact || typeof contact !== 'object' || Array.isArray(contact)) throw new Error('Contact settings are required.');
+
+  if (!Array.isArray(about.pillars) || about.pillars.length !== 3) {
+    throw new Error('About pillars must contain exactly 3 items.');
+  }
+  const pillars = about.pillars.map((pillar, index) => {
+    if (!pillar || typeof pillar !== 'object' || Array.isArray(pillar)) {
+      throw new Error(`About pillar ${index + 1} is invalid.`);
+    }
+    return {
+      labelEn: requiredText(pillar.labelEn, `Pillar ${index + 1} label (EN)`, 80),
+      labelId: optionalText(pillar.labelId, `Pillar ${index + 1} label (ID)`, 80),
+      titleEn: requiredText(pillar.titleEn, `Pillar ${index + 1} title (EN)`, 120),
+      titleId: optionalText(pillar.titleId, `Pillar ${index + 1} title (ID)`, 120),
+      descEn: requiredText(pillar.descEn, `Pillar ${index + 1} description (EN)`, 400),
+      descId: optionalText(pillar.descId, `Pillar ${index + 1} description (ID)`, 400)
+    };
+  });
+
+  const digits = requiredText(contact.whatsappDigits, 'WhatsApp digits', 20).replace(/[^0-9]/g, '');
+  if (digits.length < 8 || digits.length > 18) {
+    throw new Error('WhatsApp number must contain 8 to 18 digits.');
+  }
+
+  return {
+    hero: {
+      fullName: requiredText(hero.fullName, 'Full name', 120),
+      locationLabel: requiredText(hero.locationLabel, 'Location (EN)', 160),
+      locationLabelId: optionalText(hero.locationLabelId, 'Location (ID)', 160),
+      eyebrowEn: requiredText(hero.eyebrowEn, 'Hero eyebrow (EN)', 160),
+      eyebrowId: optionalText(hero.eyebrowId, 'Hero eyebrow (ID)', 160),
+      titleLine1En: requiredText(hero.titleLine1En, 'Hero title line 1 (EN)', 120),
+      titleLine1Id: optionalText(hero.titleLine1Id, 'Hero title line 1 (ID)', 120),
+      titleLine2En: requiredText(hero.titleLine2En, 'Hero title line 2 (EN)', 120),
+      titleLine2Id: optionalText(hero.titleLine2Id, 'Hero title line 2 (ID)', 120),
+      rolesEn: stringArray(hero.rolesEn, 'Roles (EN)', 8, 60),
+      rolesId: optionalStringArray(hero.rolesId, 'Roles (ID)', 8, 60),
+      bioEn: requiredText(hero.bioEn, 'Hero bio (EN)', 1200),
+      bioId: optionalText(hero.bioId, 'Hero bio (ID)', 1200)
+    },
+    about: {
+      headingEn: requiredText(about.headingEn, 'About heading (EN)', 200),
+      headingId: optionalText(about.headingId, 'About heading (ID)', 200),
+      subtitleEn: requiredText(about.subtitleEn, 'About subtitle (EN)', 400),
+      subtitleId: optionalText(about.subtitleId, 'About subtitle (ID)', 400),
+      portraitUrl: validateImagePath(about.portraitUrl, 'Portrait image', { allowDefaultPortrait: true }) || './profil.webp',
+      paragraphsEn: stringArray(about.paragraphsEn, 'About paragraphs (EN)', 8, 2000),
+      paragraphsId: optionalStringArray(about.paragraphsId, 'About paragraphs (ID)', 8, 2000),
+      pillars
+    },
+    headers: {
+      projectsHeadingEn: requiredText(headers.projectsHeadingEn, 'Projects heading (EN)', 200),
+      projectsHeadingId: optionalText(headers.projectsHeadingId, 'Projects heading (ID)', 200),
+      projectsSubtitleEn: requiredText(headers.projectsSubtitleEn, 'Projects subtitle (EN)', 400),
+      projectsSubtitleId: optionalText(headers.projectsSubtitleId, 'Projects subtitle (ID)', 400),
+      experienceHeadingEn: requiredText(headers.experienceHeadingEn, 'Experience heading (EN)', 200),
+      experienceHeadingId: optionalText(headers.experienceHeadingId, 'Experience heading (ID)', 200),
+      experienceSubtitleEn: requiredText(headers.experienceSubtitleEn, 'Experience subtitle (EN)', 400),
+      experienceSubtitleId: optionalText(headers.experienceSubtitleId, 'Experience subtitle (ID)', 400),
+      expertiseHeadingEn: requiredText(headers.expertiseHeadingEn, 'Expertise heading (EN)', 200),
+      expertiseHeadingId: optionalText(headers.expertiseHeadingId, 'Expertise heading (ID)', 200),
+      expertiseSubtitleEn: requiredText(headers.expertiseSubtitleEn, 'Expertise subtitle (EN)', 400),
+      expertiseSubtitleId: optionalText(headers.expertiseSubtitleId, 'Expertise subtitle (ID)', 400),
+      certificatesHeadingMainEn: requiredText(headers.certificatesHeadingMainEn, 'Certificates heading (EN)', 200),
+      certificatesHeadingMainId: optionalText(headers.certificatesHeadingMainId, 'Certificates heading (ID)', 200),
+      certificatesHeadingMutedEn: requiredText(headers.certificatesHeadingMutedEn, 'Certificates sub-heading (EN)', 200),
+      certificatesHeadingMutedId: optionalText(headers.certificatesHeadingMutedId, 'Certificates sub-heading (ID)', 200),
+      contactHeadingEn: requiredText(headers.contactHeadingEn, 'Contact heading (EN)', 200),
+      contactHeadingId: optionalText(headers.contactHeadingId, 'Contact heading (ID)', 200),
+      contactSubtitleEn: requiredText(headers.contactSubtitleEn, 'Contact subtitle (EN)', 400),
+      contactSubtitleId: optionalText(headers.contactSubtitleId, 'Contact subtitle (ID)', 400)
+    },
+    contact: {
+      email: validateEmailAddress(contact.email, 'Contact email'),
+      phoneDisplay: requiredText(contact.phoneDisplay, 'Display phone', 40),
+      whatsappDigits: digits,
+      whatsappMessageEn: requiredText(contact.whatsappMessageEn, 'WhatsApp message (EN)', 400),
+      whatsappMessageId: optionalText(contact.whatsappMessageId, 'WhatsApp message (ID)', 400),
+      githubUrl: validateUrl(contact.githubUrl, 'GitHub URL', { required: true }),
+      linkedinUrl: validateUrl(contact.linkedinUrl, 'LinkedIn URL', { required: true })
+    }
+  };
 }
 
 function validateRecord(type, input, id) {
@@ -187,8 +306,11 @@ function validateRecord(type, input, id) {
     return {
       id,
       title: requiredText(input.title, 'Project title', 160),
+      titleId: optionalText(input.titleId, 'Project title (ID)', 160),
       category: requiredText(input.category, 'Project category', 80),
+      categoryId: optionalText(input.categoryId, 'Project category (ID)', 80),
       description: requiredText(input.description, 'Project description', 5000),
+      descriptionId: optionalText(input.descriptionId, 'Project description (ID)', 5000),
       tags: stringArray(input.tags, 'Project tags', 30, 50),
       links,
       imageUrl: validateImagePath(input.imageUrl, 'Project image')
@@ -199,9 +321,26 @@ function validateRecord(type, input, id) {
     return {
       id,
       title: requiredText(input.title, 'Role title', 160),
+      titleId: optionalText(input.titleId, 'Role title (ID)', 160),
       company: requiredText(input.company, 'Company', 160),
+      companyId: optionalText(input.companyId, 'Company (ID)', 160),
       period: requiredText(input.period, 'Period', 100),
-      bullets: stringArray(input.bullets, 'Experience bullets', 20, 2000)
+      periodId: optionalText(input.periodId, 'Period (ID)', 100),
+      bullets: stringArray(input.bullets, 'Experience bullets', 20, 2000),
+      bulletsId: optionalStringArray(input.bulletsId, 'Experience bullets (ID)', 20, 2000)
+    };
+  }
+
+  if (type === 'expertises') {
+    const icon = optionalText(input.icon, 'Expertise icon', 30) || 'server';
+    return {
+      id,
+      icon: VALID_EXPERTISE_ICONS.has(icon) ? icon : 'server',
+      title: requiredText(input.title, 'Expertise title', 160),
+      titleId: optionalText(input.titleId, 'Expertise title (ID)', 160),
+      description: requiredText(input.description, 'Expertise description', 2000),
+      descriptionId: optionalText(input.descriptionId, 'Expertise description (ID)', 2000),
+      tags: stringArray(input.tags, 'Expertise tags', 20, 60)
     };
   }
 
@@ -210,12 +349,14 @@ function validateRecord(type, input, id) {
     title: requiredText(input.title, 'Certificate title', 200),
     issuer: requiredText(input.issuer, 'Certificate issuer', 160),
     date: optionalText(input.date, 'Certificate date', 80),
+    dateId: optionalText(input.dateId, 'Certificate date (ID)', 80),
     credentialId: optionalText(input.credentialId, 'Credential ID', 160),
     fileType: input.fileType === 'pdf' ? 'pdf' : 'image',
     fileUrl: validateAssetPath(input.fileUrl, 'Certificate file', { required: true }),
     previewUrl: validateImagePath(input.previewUrl, 'Certificate preview'),
     verificationUrl: validateUrl(input.verificationUrl, 'Verification URL'),
-    note: optionalText(input.note, 'Certificate note', 1000)
+    note: optionalText(input.note, 'Certificate note', 1000),
+    noteId: optionalText(input.noteId, 'Certificate note (ID)', 1000)
   };
 }
 
@@ -286,11 +427,16 @@ export function createApp({
         imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
         objectSrc: ["'self'"],
         scriptSrc: ["'self'"],
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com']
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        upgradeInsecureRequests: env.NODE_ENV === 'production' ? [] : null
       }
     },
     crossOriginEmbedderPolicy: false
   }));
+  app.use((_req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+    next();
+  });
   app.use(express.json({ limit: '1mb' }));
   app.use(session({
     name: 'portfolio_admin',
@@ -313,10 +459,23 @@ export function createApp({
     legacyHeaders: false,
     message: { error: 'Too many login attempts. Please wait 15 minutes and try again.' }
   });
+  const adminLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 120,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: { error: 'Too many admin requests. Please wait a moment and try again.' }
+  });
   const upload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: 20 * 1024 * 1024, files: 1 }
   });
+
+  app.use(['/api/auth', '/api/admin'], (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+  app.use('/api/admin', adminLimiter);
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 
@@ -334,9 +493,10 @@ export function createApp({
   app.post('/api/auth/login', loginLimiter, requireCsrf, async (req, res, next) => {
     const username = typeof req.body?.username === 'string' ? req.body.username : '';
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
-    const providedUsername = Buffer.from(username);
+    const providedUsername = Buffer.from(username.slice(0, 256));
     const configuredUsername = Buffer.from(env.ADMIN_USERNAME);
-    const usernameMatches = providedUsername.length === configuredUsername.length &&
+    const usernameMatches = username.length <= 100 &&
+      providedUsername.length === configuredUsername.length &&
       crypto.timingSafeEqual(providedUsername, configuredUsername);
     const passwordMatches = Buffer.byteLength(password) <= 72 &&
       await bcrypt.compare(password, env.ADMIN_PASSWORD_HASH);
@@ -369,8 +529,78 @@ export function createApp({
     });
   });
 
-  app.get('/api/content', (_req, res) => res.json(listContent(db)));
+  const STATIC_MIME = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.txt': 'text/plain; charset=utf-8',
+    '.xml': 'application/xml; charset=utf-8'
+  };
+  const gzipCache = new Map();
+  const sendPublicGzipFile = (req, res, filePath, cacheControl) => {
+    const ext = path.extname(filePath).toLowerCase();
+    const mime = STATIC_MIME[ext];
+    const acceptsGzip = /\bgzip\b/i.test(req.headers['accept-encoding'] || '');
+    if (!mime || !acceptsGzip) return false;
+    const resolvedRoot = path.resolve(staticDirectory);
+    const resolvedFile = path.resolve(filePath);
+    if (!resolvedFile.startsWith(`${resolvedRoot}${path.sep}`) && resolvedFile !== resolvedRoot) return false;
+    if (!fs.existsSync(resolvedFile) || fs.statSync(resolvedFile).isDirectory()) return false;
+    let compressed = gzipCache.get(resolvedFile);
+    if (!compressed) {
+      compressed = zlib.gzipSync(fs.readFileSync(resolvedFile), { level: 6 });
+      gzipCache.set(resolvedFile, compressed);
+    }
+    res.setHeader('Content-Type', mime);
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Vary', 'Accept-Encoding');
+    res.setHeader('Cache-Control', cacheControl);
+    res.send(compressed);
+    return true;
+  };
+
+  app.get('/api/content', (req, res) => {
+    const payload = JSON.stringify(listContent(db));
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    if (/\bgzip\b/i.test(req.headers['accept-encoding'] || '')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.setHeader('Vary', 'Accept-Encoding');
+      res.send(zlib.gzipSync(Buffer.from(payload), { level: 6 }));
+      return;
+    }
+    res.send(payload);
+  });
   app.get('/api/admin/content', requireAdmin, (_req, res) => res.json(listContent(db)));
+
+  app.put('/api/admin/site', requireAdmin, requireCsrf, (req, res) => {
+    try {
+      const site = validateSitePayload(req.body);
+      updateSiteContent(db, site);
+      res.json(site);
+    } catch (error) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.put('/api/admin/content/:type/reorder', requireAdmin, requireCsrf, (req, res) => {
+    const { type } = req.params;
+    if (!VALID_TYPES.has(type)) {
+      res.status(404).json({ error: 'Content type not found.' });
+      return;
+    }
+    const orderedIds = req.body?.orderedIds;
+    if (!Array.isArray(orderedIds) || orderedIds.some((id) => typeof id !== 'string' || !ID_PATTERN.test(id))) {
+      res.status(400).json({ error: 'orderedIds must be a valid list of item IDs.' });
+      return;
+    }
+    if (!reorderContentItems(db, type, orderedIds)) {
+      res.status(400).json({ error: 'orderedIds must include every item in this section exactly once.' });
+      return;
+    }
+    res.json({ orderedIds });
+  });
 
   app.post('/api/admin/uploads', requireAdmin, requireCsrf, (req, res, next) => {
     upload.single('file')(req, res, (error) => {
@@ -445,19 +675,46 @@ export function createApp({
       res.status(404).end();
       return;
     }
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self'; object-src 'self'; frame-ancestors 'none'");
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     res.sendFile(path.join(uploadsDirectory, req.params.filename), (error) => {
       if (error && !res.headersSent) next(error);
     });
   });
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'API route not found.' }));
-  app.use(express.static(staticDirectory, { dotfiles: 'deny', index: false, maxAge: '1h' }));
+  app.use('/assets', (req, res, next) => {
+    if (!['GET', 'HEAD'].includes(req.method)) return next();
+    const candidate = path.join(staticDirectory, 'assets', req.path);
+    if (req.method === 'GET' && sendPublicGzipFile(req, res, candidate, 'public, max-age=31536000, immutable')) {
+      return;
+    }
+    next();
+  }, express.static(path.join(staticDirectory, 'assets'), {
+    dotfiles: 'deny',
+    index: false,
+    maxAge: '1y',
+    immutable: true
+  }));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
+    const candidate = path.join(staticDirectory, req.path);
+    if (sendPublicGzipFile(req, res, candidate, 'public, max-age=3600')) return;
+    next();
+  }, express.static(staticDirectory, { dotfiles: 'deny', index: false, maxAge: '1h' }));
   app.get('*splat', (req, res, next) => {
     if (!['GET', 'HEAD'].includes(req.method)) {
       next();
       return;
     }
-    res.sendFile(path.join(staticDirectory, 'index.html'), (error) => {
+    const indexPath = path.join(staticDirectory, 'index.html');
+    if (req.method === 'GET' && sendPublicGzipFile(req, res, indexPath, 'no-cache')) {
+      return;
+    }
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(indexPath, (error) => {
       if (error && !res.headersSent) next(error);
     });
   });

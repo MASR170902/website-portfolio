@@ -8,10 +8,10 @@ export default {
         surfaceMuted: '#E8EDF4',
         navy: '#20334F',
         navySoft: '#344761',
-        blue: '#2676F3',
-        blueHover: '#1D5FC7',
+        blue: '#1D64D8',
+        blueHover: '#164EB0',
         border: '#D7DEE8',
-        muted: '#66758A'
+        muted: '#58667A'
       },
       boxShadow: {
         soft: '0 12px 30px rgba(32, 51, 79, 0.08)'

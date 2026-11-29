@@ -1,15 +1,23 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 # Agentic Browsing & AI Discovery
 User-agent: GPTBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
-Sitemap: https://dashboardserver.abdulrasyid.my.id/sitemap.xml
+Sitemap: https://abdulrasyid.my.id/sitemap.xml
 

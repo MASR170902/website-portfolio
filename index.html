@@ -3,21 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Abdul Rasyid | Engineering Portfolio</title>
+    <title>Muhammad Abdul Rasyid | Sysadmin, Robotics Engineer &amp; IoT Developer</title>
     <meta
       name="description"
-      content="Engineering portfolio of Muhammad Abdul Rasyid — Systems Engineer, Robotics Engineer, and IoT Developer specializing in Proxmox virtualization, MikroTik routing, Linux administration, and embedded systems."
+      content="Muhammad Abdul Rasyid — System Administrator (Sysadmin), Robotics Engineer, and IoT Developer in Purbalingga, Indonesia. Specializing in Proxmox VE, MikroTik routing, Linux server administration, and embedded automation."
     />
-    <meta property="og:title" content="Muhammad Abdul Rasyid | Engineering Portfolio" />
+    <meta name="author" content="Muhammad Abdul Rasyid" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:site_name" content="Muhammad Abdul Rasyid" />
+    <meta property="og:title" content="Muhammad Abdul Rasyid | Sysadmin, Robotics Engineer &amp; IoT Developer" />
     <meta
       property="og:description"
-      content="Systems engineer working across embedded hardware, Proxmox virtualization, MikroTik networking, and real-time monitoring."
+      content="Portfolio of Muhammad Abdul Rasyid — System Administrator (Sysadmin), Robotics Engineer, and IoT Developer bridging embedded hardware, Proxmox virtualization, MikroTik networking, and Linux infrastructure."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://abdulrasyid.my.id/" />
+    <meta property="og:image" content="https://abdulrasyid.my.id/profil.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Muhammad Abdul Rasyid | Sysadmin, Robotics Engineer &amp; IoT Developer" />
+    <meta
+      name="twitter:description"
+      content="System Administrator (Sysadmin), Robotics Engineer, and IoT Developer — Proxmox VE, Linux, MikroTik, and embedded systems."
+    />
+    <meta name="twitter:image" content="https://abdulrasyid.my.id/profil.webp" />
     <link rel="canonical" href="https://abdulrasyid.my.id/" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
     <meta name="theme-color" content="#20334F" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://abdulrasyid.my.id/#website",
+            "url": "https://abdulrasyid.my.id/",
+            "name": "Muhammad Abdul Rasyid — Engineering Portfolio",
+            "description": "Portfolio of Muhammad Abdul Rasyid — System Administrator (Sysadmin), Robotics Engineer, and IoT Developer."
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://abdulrasyid.my.id/#profilepage",
+            "url": "https://abdulrasyid.my.id/",
+            "name": "Muhammad Abdul Rasyid | Sysadmin, Robotics Engineer & IoT Developer",
+            "isPartOf": { "@id": "https://abdulrasyid.my.id/#website" },
+            "mainEntity": { "@id": "https://abdulrasyid.my.id/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://abdulrasyid.my.id/#person",
+            "name": "Muhammad Abdul Rasyid",
+            "alternateName": ["Abdul Rasyid", "MAR"],
+            "url": "https://abdulrasyid.my.id/",
+            "image": "https://abdulrasyid.my.id/profil.webp",
+            "jobTitle": [
+              "System Administrator",
+              "Sysadmin",
+              "Robotics Engineer",
+              "IoT Developer",
+              "Systems Engineer"
+            ],
+            "description": "Muhammad Abdul Rasyid is a System Administrator (Sysadmin), Robotics Engineer, and IoT Developer based in Purbalingga, Central Java, Indonesia, working across Proxmox VE virtualization, Linux server administration, MikroTik networking, and embedded industrial automation.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Purbalingga",
+              "addressRegion": "Central Java",
+              "addressCountry": "ID"
+            },
+            "knowsAbout": [
+              "System Administration",
+              "Linux Sysadmin",
+              "Robotics Engineering",
+              "Industrial Automation",
+              "IoT Development",
+              "Proxmox VE",
+              "MikroTik RouterOS",
+              "Docker",
+              "ESP32",
+              "Embedded Systems"
+            ],
+            "sameAs": [
+              "https://github.com/MASR170902",
+              "https://www.linkedin.com/in/muhammadabdulrasyid-dev/"
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,35 +99,44 @@
     <script type="module" src="./main.js"></script>
   </head>
   <body class="bg-slatebg text-navy antialiased selection:bg-blue/15 selection:text-blue">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-navy focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-soft">
+      Skip to content
+    </a>
+
     <!-- ── Header & Navigation ────────────────────────────────────────────────── -->
-    <header class="sticky top-0 relative z-50 border-b border-border/80 bg-white/80 backdrop-blur-md transition-colors">
+    <header id="site-header" class="sticky top-0 z-50 border-b border-border/80 bg-white/85 backdrop-blur-md transition-shadow duration-200">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#hero" class="text-lg font-black tracking-[0.2em] text-navy focus-visible:outline-blue" aria-label="Muhammad Abdul Rasyid home">
+        <a href="#hero" class="inline-flex min-h-[44px] items-center text-lg font-black tracking-[0.2em] text-navy transition-colors duration-150 hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue lg:min-h-0" aria-label="MAR. — Muhammad Abdul Rasyid home">
           MAR<span class="text-blue">.</span>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex md:items-center md:gap-7">
-          <ul class="flex items-center gap-6 lg:gap-8">
-            <li><a href="#projects" class="text-sm font-medium text-navySoft transition-colors duration-150 hover:text-blue">Projects</a></li>
-            <li><a href="#about" class="text-sm font-medium text-navySoft transition-colors duration-150 hover:text-blue">About</a></li>
-            <li><a href="#experience" class="text-sm font-medium text-navySoft transition-colors duration-150 hover:text-blue">Experience</a></li>
-            <li><a href="#expertise" class="text-sm font-medium text-navySoft transition-colors duration-150 hover:text-blue">Expertise</a></li>
-            <li><a href="#certificates" class="text-sm font-medium text-navySoft transition-colors duration-150 hover:text-blue">Certificates</a></li>
-            <li><a href="#contact" class="text-sm font-medium text-navySoft transition-colors duration-150 hover:text-blue">Contact</a></li>
+        <nav class="hidden lg:flex lg:items-center lg:gap-6" aria-label="Primary">
+          <ul class="flex items-center gap-5 lg:gap-7">
+            <li><a href="#projects" data-i18n="nav.projects" class="nav-link text-sm font-medium text-navySoft hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">Projects</a></li>
+            <li><a href="#about" data-i18n="nav.about" class="nav-link text-sm font-medium text-navySoft hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">About</a></li>
+            <li><a href="#experience" data-i18n="nav.experience" class="nav-link text-sm font-medium text-navySoft hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">Experience</a></li>
+            <li><a href="#expertise" data-i18n="nav.expertise" class="nav-link text-sm font-medium text-navySoft hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">Expertise</a></li>
+            <li><a href="#certificates" data-i18n="nav.certificates" class="nav-link text-sm font-medium text-navySoft hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">Certificates</a></li>
+            <li><a href="#contact" data-i18n="nav.contact" class="nav-link text-sm font-medium text-navySoft hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">Contact</a></li>
           </ul>
+
+          <div class="inline-flex items-center rounded-xl border border-border bg-slatebg/80 p-0.5 text-[11px] font-bold" role="group" aria-label="Language switcher">
+            <button type="button" data-lang-btn="en" class="lang-switch-btn rounded-[9px] bg-white px-2.5 py-1 text-navy shadow-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue" aria-pressed="true">EN</button>
+            <button type="button" data-lang-btn="id" class="lang-switch-btn rounded-[9px] px-2.5 py-1 text-muted transition-colors duration-150 hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue" aria-pressed="false">ID</button>
+          </div>
 
           <button
             type="button"
-            class="btn-download-cv inline-flex items-center gap-1.5 rounded-xl border border-blue/30 bg-blue/5 px-3.5 py-1.5 text-xs font-bold text-blue transition-all duration-150 hover:border-blue hover:bg-blue hover:text-white"
-            aria-label="Generate and download Curriculum Vitae PDF"
+            class="btn-download-cv btn-motion inline-flex items-center gap-1.5 rounded-xl border border-blue/30 bg-blue/5 px-3.5 py-1.5 text-xs font-bold text-blue hover:border-blue hover:bg-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+            aria-label="Download CV as PDF"
           >
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span class="btn-cv-text">Download CV</span>
+            <span class="btn-cv-text" data-i18n="nav.downloadCv">Download CV</span>
           </button>
         </nav>
 
@@ -63,7 +144,7 @@
         <button
           id="nav-toggle"
           type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 bg-white/60 backdrop-blur-sm text-navy transition-colors hover:border-blue hover:text-blue focus-visible:outline-blue md:hidden"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/80 bg-white/60 backdrop-blur-sm text-navy transition-colors hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue lg:hidden"
           aria-label="Open navigation menu"
           aria-expanded="false"
         >
@@ -80,194 +161,232 @@
       </div>
 
       <!-- Mobile Full-Width Menu Drawer (Translucent Glassmorphism Overlay) -->
-      <nav id="nav-menu" class="hidden absolute top-full left-0 right-0 w-full border-b border-border/80 bg-white/75 backdrop-blur-xl px-4 py-3.5 shadow-soft md:hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+      <nav id="nav-menu" class="hidden absolute top-full left-0 right-0 w-full border-b border-border/80 bg-white/75 backdrop-blur-xl px-4 py-3.5 shadow-soft lg:hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto">
         <ul class="flex flex-col gap-1">
           <li>
             <a href="#projects" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navySoft transition-colors hover:bg-blue/10 hover:text-blue active:bg-blue/15">
-              <span>01 / Projects</span>
+              <span data-i18n="nav.mobileProjects">01 / Projects</span>
               <span class="text-xs text-muted">&rarr;</span>
             </a>
           </li>
           <li>
             <a href="#about" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navySoft transition-colors hover:bg-blue/10 hover:text-blue active:bg-blue/15">
-              <span>02 / About</span>
+              <span data-i18n="nav.mobileAbout">02 / About</span>
               <span class="text-xs text-muted">&rarr;</span>
             </a>
           </li>
           <li>
             <a href="#experience" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navySoft transition-colors hover:bg-blue/10 hover:text-blue active:bg-blue/15">
-              <span>03 / Experience</span>
+              <span data-i18n="nav.mobileExperience">03 / Experience</span>
               <span class="text-xs text-muted">&rarr;</span>
             </a>
           </li>
           <li>
             <a href="#expertise" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navySoft transition-colors hover:bg-blue/10 hover:text-blue active:bg-blue/15">
-              <span>04 / Technical Expertise</span>
+              <span data-i18n="nav.mobileExpertise">04 / Technical Expertise</span>
               <span class="text-xs text-muted">&rarr;</span>
             </a>
           </li>
           <li>
             <a href="#certificates" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navySoft transition-colors hover:bg-blue/10 hover:text-blue active:bg-blue/15">
-              <span>05 / Certificates</span>
+              <span data-i18n="nav.mobileCertificates">05 / Certificates</span>
               <span class="text-xs text-muted">&rarr;</span>
             </a>
           </li>
           <li>
             <a href="#contact" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navySoft transition-colors hover:bg-blue/10 hover:text-blue active:bg-blue/15">
-              <span>06 / Contact</span>
+              <span data-i18n="nav.mobileContact">06 / Contact</span>
               <span class="text-xs text-muted">&rarr;</span>
             </a>
+          </li>
+          <li class="pt-2">
+            <div class="flex items-center justify-between rounded-xl border border-border/80 bg-white/80 px-3.5 py-2">
+              <span class="text-xs font-semibold text-navySoft" data-i18n="nav.languageLabel">Language</span>
+              <div class="inline-flex items-center rounded-lg border border-border bg-slatebg/80 p-0.5 text-[11px] font-bold" role="group" aria-label="Language switcher">
+                <button type="button" data-lang-btn="en" class="lang-switch-btn rounded-md bg-white px-2.5 py-1 text-navy shadow-sm transition-colors duration-150" aria-pressed="true">EN</button>
+                <button type="button" data-lang-btn="id" class="lang-switch-btn rounded-md px-2.5 py-1 text-muted transition-colors duration-150 hover:text-navy" aria-pressed="false">ID</button>
+              </div>
+            </div>
           </li>
           <li class="pt-2">
             <button
               type="button"
               class="btn-download-cv flex w-full items-center justify-center gap-2 rounded-xl bg-blue px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blueHover active:scale-[0.99]"
-              aria-label="Generate and download Curriculum Vitae PDF"
+              aria-label="Download CV / Resume as PDF"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              <span class="btn-cv-text">Download CV / Resume</span>
+              <span class="btn-cv-text" data-i18n="nav.downloadCvMobile">Download CV / Resume</span>
             </button>
           </li>
         </ul>
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <!-- ── Hero Section ──────────────────────────────────────────────────────── -->
-      <section id="hero" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
+      <section id="hero" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:scroll-mt-24 sm:px-6 lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-center lg:px-8 lg:py-16">
         <div class="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div class="flex flex-col gap-6">
-            <div class="flex items-center gap-2">
-              <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
-              <p data-cv-location="Purbalingga, Central Java, Indonesia" class="text-xs font-semibold uppercase tracking-[0.25em] text-blue">Purbalingga, Central Java &bull; Available for Projects</p>
+            <div class="hero-enter-item" style="--enter-delay: 0ms;">
+              <p data-cv-location="Purbalingga, Central Java, Indonesia" data-i18n="hero.locationStatus" class="text-xs font-semibold uppercase tracking-[0.25em] text-blue">Purbalingga, Central Java &bull; Systems &amp; Infrastructure</p>
             </div>
-            <h1 class="text-3xl font-black tracking-[-0.05em] text-navy sm:text-5xl lg:text-6xl">
-              Building systems.<br />
-              <span class="text-blue">Making them work.</span>
+            <h1 class="hero-enter-item text-3xl font-black tracking-[-0.05em] text-navy sm:text-5xl lg:text-6xl" style="--enter-delay: 70ms;">
+              <span data-i18n="hero.titleLine1">Building systems.</span><br />
+              <span class="text-blue" data-i18n="hero.titleLine2">Making them work.</span>
             </h1>
 
-            <div id="profile-roles" class="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-blue sm:gap-2.5 sm:text-xs">
-              <span class="rounded-full border border-blue/25 bg-blue/5 px-3 py-1.5 sm:py-2">Robotics Engineer</span>
-              <span class="rounded-full border border-blue/25 bg-blue/5 px-3 py-1.5 sm:py-2">IoT Developer</span>
-              <span class="rounded-full border border-blue/25 bg-blue/5 px-3 py-1.5 sm:py-2">System Administrator</span>
+            <div id="profile-roles" class="hero-enter-item flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-blue sm:gap-2.5 sm:text-xs" style="--enter-delay: 130ms;">
+              <span data-i18n="hero.role1" class="rounded-full border border-blue/25 bg-blue/5 px-3 py-1.5 sm:py-2">Robotics Engineer</span>
+              <span data-i18n="hero.role2" class="rounded-full border border-blue/25 bg-blue/5 px-3 py-1.5 sm:py-2">IoT Developer</span>
+              <span data-i18n="hero.role3" class="rounded-full border border-blue/25 bg-blue/5 px-3 py-1.5 sm:py-2">System Administrator</span>
             </div>
 
-            <p class="prose-copy text-justify leading-relaxed max-w-xl text-sm sm:text-base lg:text-lg">
-              Systems engineer connecting edge hardware to server infrastructure: from telemetry sensors and microcontrollers to Proxmox virtualization, MikroTik routing, Bash automation, and operational observability.
+            <p data-i18n="hero.bio" class="hero-enter-item prose-copy text-justify leading-relaxed max-w-xl text-sm sm:text-base lg:text-lg" style="--enter-delay: 190ms;">
+              Muhammad Abdul Rasyid builds embedded hardware and Linux server infrastructure using Proxmox VE, MikroTik RouterOS, ESP32 telemetry, and Bash automation.
             </p>
 
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="#projects" class="inline-flex items-center justify-center rounded-xl bg-blue px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blueHover">
+            <div class="hero-enter-item flex flex-col gap-3 sm:flex-row sm:items-center" style="--enter-delay: 250ms;">
+              <a href="#projects" data-i18n="hero.ctaProjects" class="btn-motion inline-flex items-center justify-center rounded-xl bg-blue px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blueHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">
                 View Technical Projects
               </a>
               <button
                 type="button"
-                class="btn-download-cv inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy transition-all duration-200 hover:border-blue hover:text-blue"
-                aria-label="Generate and download Curriculum Vitae PDF"
+                class="btn-download-cv btn-motion inline-flex items-center justify-center gap-2 rounded-xl border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+                aria-label="Download CV as PDF"
               >
                 <svg class="h-4 w-4 text-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
                   <line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
-                <span class="btn-cv-text">Download CV</span>
+                <span class="btn-cv-text" data-i18n="nav.downloadCv">Download CV</span>
               </button>
-              <a href="#contact" class="inline-flex items-center justify-center rounded-xl border border-border bg-slate-50 px-5 py-3 text-sm font-semibold text-navySoft transition-all duration-200 hover:border-blue hover:text-blue">
+              <a href="#contact" data-i18n="hero.contactMe" class="btn-motion inline-flex items-center justify-center rounded-xl border border-border bg-slate-50 px-5 py-3 text-sm font-semibold text-navySoft hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">
                 Contact Me
               </a>
             </div>
 
-            <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-navySoft">
-              <span class="text-xs uppercase tracking-wider text-muted">Find me on:</span>
-              <a href="https://github.com/MASR170902" target="_blank" rel="noreferrer" class="font-semibold text-navy transition-colors duration-200 hover:text-blue">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/muhammadabdulrasyid-dev/" target="_blank" rel="noreferrer" class="font-semibold text-navy transition-colors duration-200 hover:text-blue">LinkedIn ↗</a>
+            <div class="hero-enter-item flex flex-wrap items-center gap-4 text-sm font-medium text-navySoft" style="--enter-delay: 310ms;">
+              <span data-i18n="hero.findMeOn" class="text-xs uppercase tracking-wider text-muted">Find me on:</span>
+              <a id="hero-github-link" href="https://github.com/MASR170902" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy transition-colors duration-200 hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">GitHub ↗</a>
+              <a id="hero-linkedin-link" href="https://www.linkedin.com/in/muhammadabdulrasyid-dev/" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy transition-colors duration-200 hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">LinkedIn ↗</a>
             </div>
           </div>
 
           <!-- Professional System Architecture Diagram with Live Telemetry Flow -->
-          <div class="rounded-2xl border border-border bg-white p-3 shadow-soft sm:rounded-[28px] sm:p-5">
-            <div class="overflow-hidden rounded-xl border border-border bg-[#F8FAFC] p-2.5 sm:rounded-2xl sm:p-4">
+          <div id="hero-diagram-card" class="hero-enter-media relative rounded-2xl border border-border bg-white p-3 shadow-soft sm:rounded-[28px] sm:p-5">
+            <div class="relative overflow-hidden rounded-xl border border-border bg-[#F8FAFC] p-2.5 sm:rounded-2xl sm:p-4">
               <svg viewBox="0 0 460 320" class="h-auto w-full select-none" role="img" aria-label="End-to-End System Architecture Diagram">
                 <defs>
                   <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2676F3" />
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1D64D8" />
                   </marker>
                 </defs>
 
-                <!-- Top Status Header with Real Pulsing Dot & Active Stream Label -->
+                <!-- Top Status Header -->
                 <rect x="0" y="0" width="460" height="34" rx="8" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1"/>
-                <circle cx="20" cy="17" r="8" fill="#10B981" class="pulse-ring" />
-                <circle cx="20" cy="17" r="4.5" fill="#10B981" />
-                <text x="36" y="21" font-size="10" font-weight="700" fill="#20334F" letter-spacing="0.8">SYSTEM ARCHITECTURE</text>
-                <text x="330" y="21" font-size="9" font-weight="700" fill="#2676F3" letter-spacing="0.5">● ACTIVE DATA FLOW</text>
+                <circle cx="20" cy="17" r="3.5" fill="#1D64D8" />
+                <text x="34" y="21" font-size="10" font-weight="700" fill="#20334F" letter-spacing="0.8">SYSTEM ARCHITECTURE</text>
+                <text id="diagram-status-text" x="330" y="21" font-size="9" font-weight="700" fill="#1D64D8" letter-spacing="0.5">● ACTIVE DATA FLOW</text>
 
                 <!-- ── Tier 1: Edge & IoT (Left) ──────────────────────────────── -->
-                <rect x="18" y="75" width="105" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
-                <circle cx="34" cy="93" r="3.5" fill="#2676F3" />
-                <text x="44" y="96" font-size="11" font-weight="800" fill="#20334F">Sensors</text>
-                <text x="44" y="112" font-size="9" font-weight="500" fill="#66758A">DHT11 / Telemetry</text>
-                <rect x="28" y="122" width="56" height="14" rx="3" fill="#E8EDF4"/>
-                <text x="56" y="132" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">EDGE DATA</text>
+                <g class="arch-node">
+                  <rect x="18" y="75" width="105" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
+                  <circle cx="34" cy="93" r="3.5" fill="#1D64D8" />
+                  <text x="44" y="96" font-size="11" font-weight="800" fill="#20334F">Sensors</text>
+                  <text x="44" y="112" font-size="9" font-weight="500" fill="#58667A">DHT11 / Telemetry</text>
+                  <rect x="28" y="122" width="56" height="14" rx="3" fill="#E8EDF4"/>
+                  <text x="56" y="132" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">EDGE DATA</text>
+                </g>
 
-                <rect x="18" y="195" width="105" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
-                <circle cx="34" cy="213" r="3.5" fill="#2676F3" />
-                <text x="44" y="216" font-size="11" font-weight="800" fill="#20334F">ESP32</text>
-                <text x="44" y="232" font-size="9" font-weight="500" fill="#66758A">Microcontroller</text>
-                <rect x="28" y="242" width="60" height="14" rx="3" fill="#E8EDF4"/>
-                <text x="58" y="252" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">EMBEDDED</text>
+                <g class="arch-node">
+                  <rect x="18" y="195" width="105" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
+                  <circle cx="34" cy="213" r="3.5" fill="#1D64D8" />
+                  <text x="44" y="216" font-size="11" font-weight="800" fill="#20334F">ESP32</text>
+                  <text x="44" y="232" font-size="9" font-weight="500" fill="#58667A">Microcontroller</text>
+                  <rect x="28" y="242" width="60" height="14" rx="3" fill="#E8EDF4"/>
+                  <text x="58" y="252" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">EMBEDDED</text>
+                </g>
 
-                <path d="M 70 145 L 70 195" stroke="#2676F3" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <path d="M 70 145 L 70 192" fill="none" stroke="#1D64D8" stroke-width="1.6" class="pipeline-flow" marker-end="url(#arrow)" />
 
                 <!-- ── Tier 2: Compute & Infrastructure (Center) ─────────────── -->
-                <rect x="175" y="55" width="115" height="64" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
-                <circle cx="191" cy="73" r="3.5" fill="#2676F3" />
-                <text x="201" y="76" font-size="11" font-weight="800" fill="#20334F">MQTT Broker</text>
-                <text x="201" y="92" font-size="9" font-weight="500" fill="#66758A">Pub/Sub Transport</text>
-                <rect x="185" y="98" width="60" height="13" rx="3" fill="#E8EDF4"/>
-                <text x="215" y="108" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">MESSAGING</text>
+                <g class="arch-node">
+                  <rect x="175" y="55" width="115" height="64" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
+                  <circle cx="191" cy="73" r="3.5" fill="#1D64D8" />
+                  <text x="201" y="76" font-size="11" font-weight="800" fill="#20334F">MQTT Broker</text>
+                  <text x="201" y="92" font-size="9" font-weight="500" fill="#58667A">Pub/Sub Transport</text>
+                  <rect x="185" y="98" width="60" height="13" rx="3" fill="#E8EDF4"/>
+                  <text x="215" y="108" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">MESSAGING</text>
+                </g>
 
-                <rect x="175" y="145" width="115" height="68" rx="10" fill="#20334F" stroke="#20334F" stroke-width="1.5"/>
-                <circle cx="191" cy="163" r="3.5" fill="#2676F3" />
-                <text x="201" y="166" font-size="11" font-weight="800" fill="#FFFFFF">Proxmox VE</text>
-                <text x="201" y="182" font-size="9" font-weight="500" fill="#E8EDF4">VM &amp; LXC Cluster</text>
-                <rect x="185" y="190" width="70" height="14" rx="3" fill="#344761"/>
-                <text x="220" y="200" font-size="8" font-weight="700" fill="#FFFFFF" text-anchor="middle">HYPERVISOR</text>
+                <g class="arch-node">
+                  <rect x="175" y="145" width="115" height="68" rx="10" fill="#20334F" stroke="#20334F" stroke-width="1.5"/>
+                  <circle cx="191" cy="163" r="3.5" fill="#1D64D8" />
+                  <text x="201" y="166" font-size="11" font-weight="800" fill="#FFFFFF">Proxmox VE</text>
+                  <text x="201" y="182" font-size="9" font-weight="500" fill="#E8EDF4">VM &amp; LXC Cluster</text>
+                  <rect x="185" y="190" width="70" height="14" rx="3" fill="#344761"/>
+                  <text x="220" y="200" font-size="8" font-weight="700" fill="#FFFFFF" text-anchor="middle">HYPERVISOR</text>
+                </g>
 
-                <rect x="175" y="238" width="115" height="64" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
-                <circle cx="191" cy="256" r="3.5" fill="#2676F3" />
-                <text x="201" y="259" font-size="11" font-weight="800" fill="#20334F">Docker</text>
-                <text x="201" y="275" font-size="9" font-weight="500" fill="#66758A">Compose Stacks</text>
-                <rect x="185" y="281" width="62" height="13" rx="3" fill="#E8EDF4"/>
-                <text x="216" y="291" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">CONTAINER</text>
+                <g class="arch-node">
+                  <rect x="175" y="238" width="115" height="64" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
+                  <circle cx="191" cy="256" r="3.5" fill="#1D64D8" />
+                  <text x="201" y="259" font-size="11" font-weight="800" fill="#20334F">Docker</text>
+                  <text x="201" y="275" font-size="9" font-weight="500" fill="#58667A">Compose Stacks</text>
+                  <rect x="185" y="281" width="62" height="13" rx="3" fill="#E8EDF4"/>
+                  <text x="216" y="291" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">CONTAINER</text>
+                </g>
 
                 <!-- ── Tier 3: Observability & Automation (Right) ─────────────── -->
-                <rect x="335" y="75" width="110" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
-                <circle cx="351" cy="93" r="3.5" fill="#2676F3" />
-                <text x="361" y="96" font-size="11" font-weight="800" fill="#20334F">Proxmox UI</text>
-                <text x="361" y="112" font-size="9" font-weight="500" fill="#66758A">Cluster Dashboard</text>
-                <rect x="345" y="122" width="66" height="14" rx="3" fill="#E8EDF4"/>
-                <text x="378" y="132" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">NATIVE UI</text>
+                <g class="arch-node">
+                  <rect x="335" y="75" width="110" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
+                  <circle cx="351" cy="93" r="3.5" fill="#1D64D8" />
+                  <text x="361" y="96" font-size="11" font-weight="800" fill="#20334F">Proxmox UI</text>
+                  <text x="361" y="112" font-size="9" font-weight="500" fill="#58667A">Cluster Dashboard</text>
+                  <rect x="345" y="122" width="66" height="14" rx="3" fill="#E8EDF4"/>
+                  <text x="378" y="132" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">NATIVE UI</text>
+                </g>
 
-                <rect x="335" y="195" width="110" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
-                <circle cx="351" cy="213" r="3.5" fill="#2676F3" />
-                <text x="361" y="216" font-size="11" font-weight="800" fill="#20334F">Telemetry</text>
-                <text x="361" y="232" font-size="9" font-weight="500" fill="#66758A">Integrated Metrics</text>
-                <rect x="345" y="242" width="70" height="14" rx="3" fill="#E8EDF4"/>
-                <text x="380" y="252" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">HOST METRICS</text>
+                <g class="arch-node">
+                  <rect x="335" y="195" width="110" height="70" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5"/>
+                  <circle cx="351" cy="213" r="3.5" fill="#1D64D8" />
+                  <text x="361" y="216" font-size="11" font-weight="800" fill="#20334F">Telemetry</text>
+                  <text x="361" y="232" font-size="9" font-weight="500" fill="#58667A">Integrated Metrics</text>
+                  <rect x="345" y="242" width="70" height="14" rx="3" fill="#E8EDF4"/>
+                  <text x="380" y="252" font-size="8" font-weight="700" fill="#20334F" text-anchor="middle">HOST METRICS</text>
+                </g>
 
                 <!-- ── Connected Bus Routing Lines (Animated Flow) ───────────── -->
-                <path d="M 123 110 L 145 110 L 145 87 L 175 87" fill="none" stroke="#2676F3" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
-                <path d="M 123 230 L 145 230 L 145 179 L 175 179" fill="none" stroke="#2676F3" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
-                <path d="M 232 119 L 232 145" fill="none" stroke="#2676F3" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
-                <path d="M 232 213 L 232 238" fill="none" stroke="#2676F3" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
-                <path d="M 290 270 L 312 270 L 312 230 L 335 230" fill="none" stroke="#2676F3" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
-                <path d="M 290 179 L 312 179 L 312 215 L 335 215" fill="none" stroke="#2676F3" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
-                <path d="M 390 195 L 390 145" fill="none" stroke="#2676F3" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
+                <path d="M 123 110 L 145 110 L 145 87 L 175 87" fill="none" stroke="#1D64D8" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
+                <path d="M 123 230 L 145 230 L 145 179 L 175 179" fill="none" stroke="#1D64D8" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
+                <path d="M 232 119 L 232 145" fill="none" stroke="#1D64D8" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
+                <path d="M 232 213 L 232 238" fill="none" stroke="#1D64D8" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
+                <path d="M 290 270 L 312 270 L 312 230 L 335 230" fill="none" stroke="#1D64D8" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
+                <path d="M 290 179 L 312 179 L 312 215 L 335 215" fill="none" stroke="#1D64D8" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
+                <path d="M 390 195 L 390 145" fill="none" stroke="#1D64D8" stroke-width="1.75" class="pipeline-flow" marker-end="url(#arrow)" />
               </svg>
+
+              <button
+                id="diagram-motion-toggle"
+                type="button"
+                class="btn-motion absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-white/95 text-navySoft shadow-sm backdrop-blur-sm hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+                aria-label="Pause diagram telemetry animation"
+                aria-pressed="false"
+                title="Pause telemetry animation"
+              >
+                <svg id="diagram-icon-pause" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1"/>
+                  <rect x="14" y="5" width="4" height="14" rx="1"/>
+                </svg>
+                <svg id="diagram-icon-play" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,5 19,12 7,19"/>
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -278,55 +397,50 @@
       </div>
 
       <!-- ── 01 / Featured Projects (With Visual UI Mockups) ───────────────────── -->
-      <section id="projects" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
+      <section id="projects" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-6 px-4 py-12 sm:scroll-mt-24 sm:px-6 lg:py-14 lg:px-8">
         <div class="flex flex-col gap-2">
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">01 / Projects</p>
-          <h2 class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Featured engineering projects</h2>
-          <p class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">Battle-tested implementations across hypervisors, networks, servers, IoT telemetry, and CLI pipelines.</p>
+          <p data-i18n="projects.eyebrow" class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">01 / Projects</p>
+          <h2 data-i18n="projects.heading" class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Featured engineering projects</h2>
+          <p data-i18n="projects.subtitle" class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">Implementations across Proxmox clusters, MikroTik networks, Linux hosts, and CLI tools.</p>
         </div>
 
-        <div id="project-list" class="hidden grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div id="project-list" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           <!-- Project 1: Proxmox Automation -->
-          <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue sm:rounded-[26px]">
+          <article data-project-id="project-proxmox-automation" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[26px]">
             <div>
               <!-- Visual Mockup: Terminal Automation & Provisioning Pipeline -->
-              <div class="border-b border-border bg-[#151D2A] flex min-h-[13rem] flex-col justify-center p-3 text-white">
-                <div class="flex items-center justify-between pb-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
-                    <span class="ml-2 font-mono text-[10px] text-slate-400">provision_vm.sh --debian12</span>
-                  </div>
-                  <span class="shrink-0 whitespace-nowrap rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">READY IN 2m 48s</span>
+              <div data-project-visual class="border-b border-border bg-[#151D2A] flex min-h-[10.5rem] flex-col justify-center p-3 text-white">
+                <div class="flex items-center justify-between pb-1.5">
+                  <span class="font-mono text-[10px] font-semibold text-slate-300">provision_vm.sh --debian12</span>
+                  <span class="shrink-0 whitespace-nowrap rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 font-mono text-[9px] font-bold text-sky-300">2m 48s</span>
                 </div>
                 <!-- Architecture flow steps -->
-                <div class="mt-2 space-y-1 font-mono text-[11px] leading-relaxed text-slate-300">
-                  <p class="text-emerald-400">&gt; User create template &rarr; Auto-provision VM</p>
+                <div class="mt-1.5 space-y-1 font-mono text-[10.5px] leading-relaxed text-slate-300">
+                  <p class="text-slate-200">&gt; User create template &rarr; Auto-provision VM</p>
                   <p class="text-slate-400">&gt; Allocating ZFS pool &amp; VLAN 20 subnet</p>
-                  <p class="text-blue">&gt; Injected Cloud-Init SSH keys &amp; static IPv4</p>
-                  <div class="mt-2 flex items-center justify-between rounded bg-[#0D1420] px-2.5 py-1.5 text-[10px]">
-                    <span class="whitespace-nowrap text-slate-400">Manual: <span class="text-red-400 font-bold">30 min</span></span>
-                    <span class="text-slate-400">&rarr;</span>
-                    <span class="whitespace-nowrap text-emerald-400 font-bold">Auto: 3 min (90% faster)</span>
+                  <p class="text-sky-300">&gt; Injected Cloud-Init SSH keys &amp; static IPv4</p>
+                  <div class="mt-1.5 flex items-center justify-between rounded bg-[#0D1420] px-2.5 py-1 text-[10px]">
+                    <span class="whitespace-nowrap text-slate-400">Manual: <span class="text-slate-300 font-semibold">30 min</span></span>
+                    <span class="text-slate-300">&rarr;</span>
+                    <span class="whitespace-nowrap text-sky-300 font-bold">Auto: 3 min (90% faster)</span>
                   </div>
                 </div>
               </div>
 
               <!-- Card Body -->
-              <div class="p-6">
+              <div class="p-5">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Infra as Code</span>
-                  <a href="https://github.com/MASR170902/Proxmox-automation" target="_blank" rel="noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
+                  <span class="project-category rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Infra as Code</span>
+                  <a href="https://github.com/MASR170902/Proxmox-automation" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
                 </div>
-                <h3 class="mt-3 text-lg font-bold text-navy sm:text-xl">Proxmox Automation with Bash</h3>
-                <p class="project-description prose-copy text-justify leading-relaxed mt-2.5 text-sm text-navySoft">
-                  Automated LXC container and user management suite for Proxmox VE built with professional Bash scripts. Driven by users.txt and centralized config.cfg settings, it enables bulk creation, safe purge removal, power control, and auto-boot scheduling with interactive menus, real-time progress tracking, strict regex validation, and post-operation summary reports.
+                <h3 class="mt-2.5 text-lg font-bold text-navy">Proxmox Automation with Bash</h3>
+                <p class="project-description prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft sm:text-[13px]">
+                  Automated LXC container and user management suite for Proxmox VE driven by users.txt and config.cfg. Handles bulk provisioning, power control, and scheduled auto-boot with regex validation and summary logs.
                 </p>
               </div>
             </div>
 
-            <div class="mt-auto border-t border-border/60 bg-slate-50/50 p-6">
+            <div class="mt-auto border-t border-border/60 bg-slate-50/50 px-5 py-3.5">
               <div class="flex flex-wrap gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Proxmox VE</span>
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Bash</span>
@@ -338,61 +452,58 @@
           </article>
 
           <!-- Project 2: ProxMenux Monitor -->
-          <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue sm:rounded-[26px]">
+          <article data-project-id="project-proxmenux-monitor" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[26px]">
             <div>
               <!-- Visual Mockup: Proxmox Native Multi-Node Cluster Dashboard -->
-              <div class="border-b border-border bg-[#101827] flex min-h-[13rem] flex-col justify-center p-3 text-white">
-                <div class="flex items-center justify-between pb-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                    <span class="font-mono text-[10px] font-bold text-slate-300">PROXMOX NATIVE • 3-NODE CLUSTER</span>
-                  </div>
-                  <span class="font-mono text-[9px] text-blue">24H TELEMETRY LIVE</span>
+              <div data-project-visual class="border-b border-border bg-[#101827] flex min-h-[10.5rem] flex-col justify-center p-3 text-white">
+                <div class="flex items-center justify-between pb-1.5">
+                  <span class="font-mono text-[10px] font-bold text-slate-300">PROXMOX NATIVE • 3-NODE CLUSTER</span>
+                  <span class="font-mono text-[9px] text-sky-300">24H TELEMETRY</span>
                 </div>
                 <!-- Mini Metric Graphs Grid -->
                 <div class="mt-1 grid grid-cols-3 gap-2 text-center font-mono">
                   <div class="rounded bg-[#1A2333] p-1.5">
                     <p class="text-[9px] text-slate-400">CPU LOAD</p>
-                    <p class="text-xs font-bold text-emerald-400">38.4%</p>
+                    <p class="text-xs font-bold text-slate-100">38.4%</p>
                     <div class="mt-1 h-1 w-full rounded-full bg-slate-700">
-                      <div class="h-1 rounded-full bg-emerald-400" style="width: 38%"></div>
+                      <div class="h-1 rounded-full bg-sky-400" style="width: 38%"></div>
                     </div>
                   </div>
                   <div class="rounded bg-[#1A2333] p-1.5">
                     <p class="text-[9px] text-slate-400">RAM USAGE</p>
-                    <p class="text-xs font-bold text-blue">14.2 / 32G</p>
+                    <p class="text-xs font-bold text-sky-300">14.2 / 32G</p>
                     <div class="mt-1 h-1 w-full rounded-full bg-slate-700">
-                      <div class="h-1 rounded-full bg-blue" style="width: 44%"></div>
+                      <div class="h-1 rounded-full bg-sky-400" style="width: 44%"></div>
                     </div>
                   </div>
                   <div class="rounded bg-[#1A2333] p-1.5">
                     <p class="text-[9px] text-slate-400">UPTIME</p>
-                    <p class="text-xs font-bold text-amber-400">99.98%</p>
+                    <p class="text-xs font-bold text-slate-100">99.98%</p>
                     <div class="mt-1 h-1 w-full rounded-full bg-slate-700">
-                      <div class="h-1 rounded-full bg-amber-400" style="width: 99%"></div>
+                      <div class="h-1 rounded-full bg-blue" style="width: 99%"></div>
                     </div>
                   </div>
                 </div>
                 <div class="mt-2 flex items-center justify-between rounded bg-[#0D1420] px-2.5 py-1 text-[9px] font-mono text-slate-400">
                   <span>15 Containers / 6 VMs Active</span>
-                  <span class="text-emerald-400 font-semibold">All Nodes Healthy</span>
+                  <span class="text-sky-300 font-semibold">3 Nodes Online</span>
                 </div>
               </div>
 
               <!-- Card Body -->
-              <div class="p-6">
+              <div class="p-5">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Real-Time Observability</span>
-                  <a href="https://proxmoxmenu.abdulrasyid.my.id/" target="_blank" rel="noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">live demo ↗</a>
+                  <span class="project-category rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Real-Time Observability</span>
+                  <a href="https://proxmoxmenu.abdulrasyid.my.id/" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">live demo ↗</a>
                 </div>
-                <h3 class="mt-3 text-lg font-bold text-navy sm:text-xl">ProxMenux Monitor (System Dashboard)</h3>
-                <p class="project-description prose-copy text-justify leading-relaxed mt-2.5 text-sm text-navySoft">
-                  A feature-rich custom management and monitoring web dashboard for Proxmox VE environments. Consolidates real-time node telemetry (CPU load, RAM, network throughput, and hardware temperature) alongside live VM & LXC resource tracking. Features physical disk S.M.A.R.T health monitoring, automated & manual backup management, and an integrated web terminal for seamless host control—all in a unified, modern interface.
+                <h3 class="mt-2.5 text-lg font-bold text-navy">ProxMenux Monitor (System Dashboard)</h3>
+                <p class="project-description prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft sm:text-[13px]">
+                  Custom web dashboard for Proxmox VE monitoring CPU load, RAM, network throughput, and disk S.M.A.R.T health. Includes automated backup management alongside an integrated host terminal.
                 </p>
               </div>
             </div>
 
-            <div class="mt-auto border-t border-border/60 bg-slate-50/50 p-6">
+            <div class="mt-auto border-t border-border/60 bg-slate-50/50 px-5 py-3.5">
               <div class="flex flex-wrap gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Proxmox UI</span>
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Native Monitoring</span>
@@ -404,56 +515,56 @@
           </article>
 
           <!-- Project 3: Linux Server Admin & Monitoring Stack -->
-          <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue sm:rounded-[26px]">
+          <article data-project-id="project-linux-server-stack" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[26px]">
             <div>
               <!-- Visual Mockup: Server Architecture & SSL Reverse Proxy Flow -->
-              <div class="border-b border-border bg-[#101827] flex min-h-[13rem] flex-col justify-center p-3 text-white">
-                <div class="flex items-center justify-between pb-2">
+              <div data-project-visual class="border-b border-border bg-[#101827] flex min-h-[10.5rem] flex-col justify-center p-3 text-white">
+                <div class="flex items-center justify-between pb-1.5">
                   <span class="font-mono text-[10px] font-bold text-slate-300">SERVER STACK ARCHITECTURE</span>
-                  <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] text-emerald-400">HARDENED</span>
+                  <span class="rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 font-mono text-[9px] text-sky-300">HARDENED</span>
                 </div>
                 <!-- Architecture pipeline flow -->
                 <div class="mt-1 flex items-center justify-between rounded bg-[#1A2333] p-2 text-center font-mono text-[10px]">
                   <div class="rounded bg-[#0D1420] px-1.5 py-1 text-slate-300">
-                    <p class="text-[8px] text-slate-500">CLIENT</p>
+                    <p class="text-[8px] text-slate-400">CLIENT</p>
                     <p class="font-bold">HTTPS</p>
                   </div>
-                  <span class="text-blue">&rarr;</span>
-                  <div class="rounded bg-[#0D1420] px-1.5 py-1 text-emerald-400 border border-emerald-500/30">
-                    <p class="text-[8px] text-slate-500">PROXY</p>
+                  <span class="text-sky-400">&rarr;</span>
+                  <div class="rounded bg-[#0D1420] px-1.5 py-1 text-sky-300 border border-sky-400/30">
+                    <p class="text-[8px] text-slate-400">PROXY</p>
                     <p class="font-bold">Nginx SSL</p>
                   </div>
-                  <span class="text-blue">&rarr;</span>
+                  <span class="text-sky-400">&rarr;</span>
                   <div class="rounded bg-[#0D1420] px-1.5 py-1 text-slate-300">
-                    <p class="text-[8px] text-slate-500">SERVICES</p>
+                    <p class="text-[8px] text-slate-400">SERVICES</p>
                     <p class="font-bold">Docker</p>
                   </div>
-                  <span class="text-blue">&rarr;</span>
-                  <div class="rounded bg-[#0D1420] px-1.5 py-1 text-amber-400">
-                    <p class="text-[8px] text-slate-500">METRICS</p>
+                  <span class="text-sky-400">&rarr;</span>
+                  <div class="rounded bg-[#0D1420] px-1.5 py-1 text-slate-200">
+                    <p class="text-[8px] text-slate-400">METRICS</p>
                     <p class="font-bold">Proxmox UI</p>
                   </div>
                 </div>
                 <div class="mt-2 flex items-center justify-between text-[9px] font-mono text-slate-400">
                   <span>UFW: Port 22/80/443</span>
-                  <span class="text-emerald-400">SSH: Key-Only (Root Disabled)</span>
+                  <span class="text-sky-300">SSH: Key-Only (Root Disabled)</span>
                 </div>
               </div>
 
               <!-- Card Body -->
-              <div class="p-6">
+              <div class="p-5">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Linux Stack</span>
-                  <span class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue">Verified Lab</span>
+                  <span class="project-category rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Linux Stack</span>
+                  <span class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-muted">Self-Hosted Lab</span>
                 </div>
-                <h3 class="mt-3 text-lg font-bold text-navy sm:text-xl">Linux Server Admin & Monitoring Stack</h3>
-                <p class="project-description prose-copy text-justify leading-relaxed mt-2.5 text-sm text-navySoft">
-                  Ubuntu &amp; Debian server administration: SSH hardening, UFW firewall, Nginx reverse proxy with automated SSL/TLS termination, and containerized Docker services. Utilizes Proxmox's integrated monitoring system for clear, intuitive host and container telemetry.
+                <h3 class="mt-2.5 text-lg font-bold text-navy">Linux Server Admin & Monitoring Stack</h3>
+                <p class="project-description prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft sm:text-[13px]">
+                  Ubuntu and Debian server stack featuring SSH key hardening, UFW firewall rules, and Nginx reverse proxy with automated SSL/TLS. Paired with Docker Compose services and Proxmox host telemetry.
                 </p>
               </div>
             </div>
 
-            <div class="mt-auto border-t border-border/60 bg-slate-50/50 p-6">
+            <div class="mt-auto border-t border-border/60 bg-slate-50/50 px-5 py-3.5">
               <div class="flex flex-wrap gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Ubuntu</span>
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Nginx</span>
@@ -466,45 +577,45 @@
           </article>
 
           <!-- Project 5: Website Lab -->
-          <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue sm:rounded-[26px]">
+          <article data-project-id="project-website-lab" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[26px]">
             <div>
               <!-- Visual Mockup: Lab Operations Management Portal -->
-              <div class="border-b border-border bg-[#101827] flex min-h-[13rem] flex-col justify-center p-3 text-white">
+              <div data-project-visual class="border-b border-border bg-[#101827] flex min-h-[10.5rem] flex-col justify-center p-3 text-white">
                 <div class="flex items-center justify-between pb-1.5">
                   <span class="font-mono text-[10px] font-bold text-slate-300">PNS LAB • TELKOM UNIV PURWOKERTO</span>
-                  <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] text-emerald-400">NEXT.js 16 SSR</span>
+                  <span class="rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 font-mono text-[9px] text-sky-300">NEXT.js 16 SSR</span>
                 </div>
                 <!-- Mini Table / Resource tracker UI -->
                 <div class="mt-1 space-y-1 font-mono text-[10px]">
                   <div class="flex items-center justify-between rounded bg-[#1A2333] px-2 py-1 text-slate-300">
                     <span>Research Areas &amp; Publications</span>
-                    <span class="text-amber-400 font-semibold">Live Profile</span>
+                    <span class="text-slate-200 font-semibold">Live Profile</span>
                   </div>
                   <div class="flex items-center justify-between rounded bg-[#1A2333] px-2 py-1 text-slate-300">
                     <span>Practicum Documentation Portal</span>
-                    <span class="text-emerald-400 font-semibold">db.json Storage</span>
+                    <span class="text-sky-300 font-semibold">db.json Storage</span>
                   </div>
                 </div>
                 <div class="mt-2 flex items-center justify-between rounded bg-[#0D1420] px-2.5 py-1 text-[9px] font-mono text-slate-400">
                   <span>Host: Ubuntu LXC Container</span>
-                  <span class="text-blue">Auto-Backups Active</span>
+                  <span class="text-sky-300">Auto-Backups Scheduled</span>
                 </div>
               </div>
 
               <!-- Card Body -->
-              <div class="p-6">
+              <div class="p-5">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Full-Stack Lab</span>
-                  <a href="https://github.com/MASR170902/website-lab" target="_blank" rel="noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
+                  <span class="project-category rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">Full-Stack Lab</span>
+                  <a href="https://github.com/MASR170902/website-lab" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
                 </div>
-                <h3 class="mt-3 text-lg font-bold text-navy sm:text-xl">Website Lab: Lab Management Platform</h3>
-                <p class="project-description prose-copy text-justify leading-relaxed mt-2.5 text-sm text-navySoft">
-                  A web platform for the PNS Lab at Telkom University Purwokerto, featuring lab profiles, research areas, practicum documentation, and publications. It is built using Next.js 16 and Server Actions, utilizes <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy font-semibold">db.json</code> for data storage (chosen intentionally for low-overhead deployment on LXC without requiring a full database stack), and is hosted in an Ubuntu LXC container with scheduled auto-backups.
+                <h3 class="mt-2.5 text-lg font-bold text-navy">Website Lab: Lab Management Platform</h3>
+                <p class="project-description prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft sm:text-[13px]">
+                  Web portal for PNS Lab at Telkom University Purwokerto covering lab profiles, research topics, and practicum guides. Built with Next.js 16, Server Actions, and lightweight <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-navy font-semibold">db.json</code> storage inside an Ubuntu LXC container.
                 </p>
               </div>
             </div>
 
-            <div class="mt-auto border-t border-border/60 bg-slate-50/50 p-6">
+            <div class="mt-auto border-t border-border/60 bg-slate-50/50 px-5 py-3.5">
               <div class="flex flex-wrap gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Next.js 16</span>
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">db.json</span>
@@ -515,48 +626,48 @@
           </article>
 
           <!-- Project 6: Converter MarkItDown -->
-          <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue sm:rounded-[26px]">
+          <article data-project-id="project-markitdown-converter" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[26px]">
             <div>
               <!-- Visual Mockup: Token Optimization Pipeline & CLI Output -->
-              <div class="border-b border-border bg-[#101827] flex min-h-[13rem] flex-col justify-center p-3 text-white">
+              <div data-project-visual class="border-b border-border bg-[#101827] flex min-h-[10.5rem] flex-col justify-center p-3 text-white">
                 <div class="flex items-center justify-between pb-1.5">
-                  <span class="font-mono text-[10px] font-bold text-slate-300">MARKITDOWN AI PIPELINE</span>
-                  <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">84% COST SAVING</span>
+                  <span class="font-mono text-[10px] font-bold text-slate-300">MARKITDOWN CLI PIPELINE</span>
+                  <span class="rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 font-mono text-[9px] font-bold text-sky-300">84% SMALLER</span>
                 </div>
                 <!-- Token reduction comparison -->
                 <div class="mt-1 rounded bg-[#1A2333] p-2 font-mono text-[10px]">
                   <div class="flex items-center justify-between text-slate-400">
                     <span>50MB Raw Document (PDF/DOCX)</span>
-                    <span class="text-red-400 font-bold">5,000 tokens</span>
+                    <span class="text-slate-300 font-semibold">5,000 tokens</span>
                   </div>
-                  <div class="my-1.5 flex items-center justify-center text-[10px] text-blue font-bold">
+                  <div class="my-1 flex items-center justify-center text-[10px] text-sky-300 font-bold">
                     &darr; Batch Conversion &amp; Table Sanitization &darr;
                   </div>
                   <div class="flex items-center justify-between text-slate-200">
-                    <span class="text-emerald-400">200KB Clean Markdown File</span>
-                    <span class="text-emerald-400 font-bold">800 tokens</span>
+                    <span class="text-slate-200">200KB Clean Markdown File</span>
+                    <span class="text-sky-300 font-bold">800 tokens</span>
                   </div>
                 </div>
-                <div class="mt-2 flex items-center justify-between rounded bg-[#0D1420] px-2.5 py-1 text-[9px] font-mono text-slate-400">
+                <div class="mt-1.5 flex items-center justify-between rounded bg-[#0D1420] px-2.5 py-1 text-[9px] font-mono text-slate-400">
                   <span>Fast LLM Context Load</span>
-                  <span class="text-blue">Claude / ChatGPT Optimized</span>
+                  <span class="text-sky-300">Claude / ChatGPT Compatible</span>
                 </div>
               </div>
 
               <!-- Card Body -->
-              <div class="p-6">
+              <div class="p-5">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">AI-Optimized CLI</span>
-                  <a href="https://github.com/MASR170902/converter_markitdown" target="_blank" rel="noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
+                  <span class="project-category rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">AI-Optimized CLI</span>
+                  <a href="https://github.com/MASR170902/converter_markitdown" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
                 </div>
-                <h3 class="mt-3 text-lg font-bold text-navy sm:text-xl">MarkItDown Converter: AI File Pipeline</h3>
-                <p class="project-description prose-copy text-justify leading-relaxed mt-2.5 text-sm text-navySoft">
-                  Python CLI utility for batch converting PDF, DOCX, XLSX, PPTX, and media files into structured Markdown—reducing LLM token consumption by 85% per upload. Example: 50MB PDF report = 5,000 tokens &rarr; 800 tokens per document. Processed 1,000+ documents across team projects with sub-5% error rate.
+                <h3 class="mt-2.5 text-lg font-bold text-navy">MarkItDown Converter: AI File Pipeline</h3>
+                <p class="project-description prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft sm:text-[13px]">
+                  Python CLI tool converting PDF, Office, and media files into structured Markdown, cutting LLM token usage by 85% (5,000 down to 800 tokens on a 50MB report). Processed 1,000+ team documents under a 5% error rate.
                 </p>
               </div>
             </div>
 
-            <div class="mt-auto border-t border-border/60 bg-slate-50/50 p-6">
+            <div class="mt-auto border-t border-border/60 bg-slate-50/50 px-5 py-3.5">
               <div class="flex flex-wrap gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Python</span>
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">CLI</span>
@@ -568,40 +679,40 @@
           </article>
 
           <!-- Project 7: Turnitout -->
-          <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue sm:rounded-[26px]">
+          <article data-project-id="project-turnitout" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[26px]">
             <div>
               <!-- Visual Mockup: Turnitout document processing metrics -->
-              <div class="border-b border-border bg-[#101827] flex min-h-[13rem] flex-col justify-center p-3 text-white">
-                <div class="flex items-center justify-between gap-2 pb-2">
+              <div data-project-visual class="border-b border-border bg-[#101827] flex min-h-[10.5rem] flex-col justify-center p-3 text-white">
+                <div class="flex items-center justify-between gap-2 pb-1.5">
                   <span class="font-mono text-[10px] font-bold tracking-wide text-slate-200">TURNITOUT ENGINE v1.0</span>
-                  <span class="rounded bg-blue/20 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.12em] text-blue">METRICS</span>
+                  <span class="rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.12em] text-sky-300">METRICS</span>
                 </div>
                 <div class="rounded bg-[#0D1420] px-2.5 py-2 font-mono text-[10px] leading-relaxed text-slate-300">
-                  <p><span class="text-slate-500">Target:</span> Lightweight_CXR.docx <span class="text-slate-500">(IEEE 2-Col)</span></p>
+                  <p><span class="text-slate-400">Target:</span> Lightweight_CXR.docx <span class="text-slate-400">(IEEE 2-Col)</span></p>
                   <div class="mt-1 grid gap-x-3 gap-y-0.5 sm:grid-cols-2">
-                    <p><span class="text-slate-500">Input Words:</span> 5,590</p>
-                    <p><span class="text-slate-500">Mode:</span> 100% Programmatic</p>
-                    <p><span class="text-slate-500">AI Risk Score:</span> <span class="font-bold text-emerald-400">2% (&darr; -38%)</span></p>
-                    <p><span class="text-slate-500">Burstiness:</span> <span class="text-blue">19.86</span> <span class="text-slate-500">(Human Rhythm Standard)</span></p>
-                    <p class="sm:col-span-2"><span class="text-slate-500">XML Hierarchy:</span> <span class="text-emerald-400">Preserved</span> <span class="text-slate-500">(Tables, Textbox, Refs)</span></p>
+                    <p><span class="text-slate-400">Input Words:</span> 5,590</p>
+                    <p><span class="text-slate-400">Mode:</span> 100% Programmatic</p>
+                    <p><span class="text-slate-400">AI Risk Score:</span> <span class="font-bold text-sky-300">2% (&darr; -38%)</span></p>
+                    <p><span class="text-slate-400">Burstiness:</span> <span class="text-sky-300">19.86</span> <span class="text-slate-400">(Human Rhythm Standard)</span></p>
+                    <p class="sm:col-span-2"><span class="text-slate-400">XML Hierarchy:</span> <span class="text-slate-200 font-semibold">Preserved</span> <span class="text-slate-400">(Tables, Textbox, Refs)</span></p>
                   </div>
                 </div>
               </div>
 
               <!-- Card Body -->
-              <div class="p-6">
+              <div class="p-5">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">NLP Pipeline</span>
-                  <a href="https://github.com/MASR170902/Turnitout" target="_blank" rel="noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
+                  <span class="project-category rounded-full bg-blue/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue">NLP Pipeline</span>
+                  <a href="https://github.com/MASR170902/Turnitout" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-blue transition-colors duration-200 hover:text-blueHover">github.com ↗</a>
                 </div>
-                <h3 class="mt-3 text-lg font-bold text-navy sm:text-xl">Turnitout: Academic AI Humanizer &amp; Layout Preserver</h3>
-                <p class="project-description prose-copy text-justify leading-relaxed mt-2.5 text-sm text-navySoft">
-                  Lightweight self-hosted NLP utility and web interface designed to neutralize AI writing patterns on academic papers and technical manuscripts without generative LLM hallucinations. Employs a multi-standard dictionary rule set (Wikipedia, GPTZero, SearchAtlas, Grammarly) combined with a sentence-splitting burstiness enhancer. Features an in-place OpenXML DOM rewriter for .docx files that preserves complex IEEE two-column formatting, nested tables, captions, and citations intact. Deployed as an isolated systemd microservice inside an unprivileged Proxmox LXC container with sub-second execution overhead.
+                <h3 class="mt-2.5 text-lg font-bold text-navy">Turnitout: Academic AI Humanizer &amp; Layout Preserver</h3>
+                <p class="project-description prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft sm:text-[13px]">
+                  Self-hosted NLP utility neutralizing repetitive phrasing in technical manuscripts without generative hallucinations, using an in-place OpenXML rewriter that keeps IEEE two-column layouts intact. Runs via systemd inside an unprivileged Proxmox LXC.
                 </p>
               </div>
             </div>
 
-            <div class="mt-auto border-t border-border/60 bg-slate-50/50 p-6">
+            <div class="mt-auto border-t border-border/60 bg-slate-50/50 px-5 py-3.5">
               <div class="flex flex-wrap gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Python</span>
                 <span class="rounded-full border border-border bg-white px-2.5 py-1">Streamlit</span>
@@ -619,67 +730,66 @@
         <div class="h-px w-full bg-border" aria-hidden="true"></div>
       </div>
 
-      <!-- ── 02 / About Section (Personal, Specific & 100% English) ───────────── -->
+      <!-- ── 02 / About Section ──────────────────────────────────────────────── -->
       <section id="about" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-2">
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">02 / About</p>
-          <h2 class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Building reliable systems. End to end, from hardware to cloud.</h2>
-          <p class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">Bridging physical embedded hardware and resilient server infrastructure with a relentless focus on production reliability.</p>
+          <p data-i18n="about.eyebrow" class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">02 / About</p>
+          <h2 data-i18n="about.heading" class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Building reliable systems from hardware to cloud</h2>
+          <p data-i18n="about.subtitle" class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">Connecting embedded hardware with resilient server infrastructure for continuous production operation.</p>
         </div>
 
         <div class="grid items-stretch gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <div class="flex flex-col justify-between gap-6">
-            <div class="about-copy space-y-4 text-sm text-navySoft sm:text-base">
-              <p class="text-justify leading-relaxed text-base font-semibold text-navy sm:text-lg">
-                I build systems that actually work in the real world—not just proof-of-concepts that fall apart in production.
+            <div id="about-paragraphs" class="about-copy space-y-4 text-sm text-navySoft sm:text-base">
+              <p data-i18n="about.p1" class="text-justify leading-relaxed text-base font-semibold text-navy sm:text-lg">
+                I design and operate systems built for continuous production workloads.
               </p>
-              <p class="text-justify leading-relaxed">
-                From microcontroller firmware (ESP32, Arduino) and mechanical design to distributed infrastructure (Proxmox, MikroTik, Docker), I handle the full stack. Most engineers specialize in <em>either</em> embedded <em>or</em> infrastructure. I do both—and that's where reliability lives: at the boundaries between layers.
+              <p data-i18n="about.p2" class="text-justify leading-relaxed">
+                From microcontroller firmware (ESP32, Arduino) and mechanical design to distributed infrastructure (Proxmox, MikroTik, Docker), I handle the full stack. Most engineers specialize in either embedded or infrastructure. I do both, and that is where reliability lives: at the boundaries between layers.
               </p>
-              <p class="text-justify leading-relaxed">
-                Right now I'm focused on infrastructure automation and systems resilience: clustering, monitoring, and automated recovery. Because uptime isn't luck—it's architecture.
+              <p data-i18n="about.p3" class="text-justify leading-relaxed">
+                Right now I focus on infrastructure automation and systems resilience, covering cluster management, host monitoring, and automated recovery.
               </p>
-              <p class="text-justify leading-relaxed">
-                I document everything and build for handoff. Systems I deploy keep working long after I'm gone.
+              <p data-i18n="about.p4" class="text-justify leading-relaxed">
+                I document every deployment and build for clean handoff so systems continue running reliably under local teams.
               </p>
             </div>
 
             <!-- Balanced Core Competency Pillars (Fills Left Column) -->
-            <div class="grid gap-3 pt-2 sm:grid-cols-3">
-              <div class="flex h-full flex-col rounded-xl border border-border bg-white p-6 shadow-sm">
-                <span class="text-xs font-bold uppercase tracking-wider text-blue">01. Virtualization</span>
-                <p class="mt-1 text-xs text-navy font-semibold">Proxmox VE &amp; Linux</p>
-                <p class="prose-copy text-justify leading-relaxed mt-auto pt-2 text-[11px]">IaC Bash provisioning, LXC containerization, &amp; server hardening.</p>
+            <div id="about-pillars" class="grid gap-3 pt-2 sm:grid-cols-3">
+              <div class="flex h-full flex-col rounded-xl border border-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue/60 hover:shadow-soft">
+                <span data-i18n="about.pillar1Label" class="text-xs font-bold uppercase tracking-wider text-blue">01. Virtualization</span>
+                <p data-i18n="about.pillar1Title" class="mt-1 text-xs text-navy font-semibold">Proxmox VE &amp; Linux</p>
+                <p data-i18n="about.pillar1Desc" class="prose-copy text-justify leading-relaxed mt-auto pt-2 text-[11px]">IaC Bash provisioning, LXC containerization, &amp; server hardening.</p>
               </div>
 
-              <div class="flex h-full flex-col rounded-xl border border-border bg-white p-6 shadow-sm">
-                <span class="text-xs font-bold uppercase tracking-wider text-blue">02. Networking</span>
-                <p class="mt-1 text-xs text-navy font-semibold">MikroTik &amp; Routing</p>
-                <p class="prose-copy text-justify leading-relaxed mt-auto pt-2 text-[11px]">Multi-subnet VLAN, QoS traffic shaping, &amp; Nginx reverse proxy.</p>
+              <div class="flex h-full flex-col rounded-xl border border-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue/60 hover:shadow-soft">
+                <span data-i18n="about.pillar2Label" class="text-xs font-bold uppercase tracking-wider text-blue">02. Networking</span>
+                <p data-i18n="about.pillar2Title" class="mt-1 text-xs text-navy font-semibold">MikroTik &amp; Routing</p>
+                <p data-i18n="about.pillar2Desc" class="prose-copy text-justify leading-relaxed mt-auto pt-2 text-[11px]">Multi-subnet VLAN, QoS traffic shaping, &amp; Nginx reverse proxy.</p>
               </div>
 
-              <div class="flex h-full flex-col rounded-xl border border-border bg-white p-6 shadow-sm">
-                <span class="text-xs font-bold uppercase tracking-wider text-blue">03. Hardware / IoT</span>
-                <p class="mt-1 text-xs text-navy font-semibold">Embedded &amp; Telemetry</p>
-                <p class="prose-copy text-justify leading-relaxed mt-auto pt-2 text-[11px]">ESP32, MQTT protocols, sensor acquisition, &amp; Proxmox dashboards.</p>
+              <div class="flex h-full flex-col rounded-xl border border-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue/60 hover:shadow-soft">
+                <span data-i18n="about.pillar3Label" class="text-xs font-bold uppercase tracking-wider text-blue">03. Hardware / IoT</span>
+                <p data-i18n="about.pillar3Title" class="mt-1 text-xs text-navy font-semibold">Embedded &amp; Telemetry</p>
+                <p data-i18n="about.pillar3Desc" class="prose-copy text-justify leading-relaxed mt-auto pt-2 text-[11px]">ESP32, MQTT protocols, sensor acquisition, &amp; Proxmox dashboards.</p>
               </div>
             </div>
           </div>
 
-          <!-- Clean Portrait Container (No Extraneous Decorative Icons) -->
+          <!-- Clean Portrait Container -->
           <div class="overflow-hidden rounded-2xl border border-border bg-white p-3 shadow-soft sm:rounded-[26px] sm:p-3.5">
-            <img
-              src="./profil.webp"
-              alt="Portrait of Muhammad Abdul Rasyid"
-              width="682"
-              height="1024"
-              class="h-auto w-full rounded-xl object-cover sm:rounded-[20px]"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="mt-3 flex items-center justify-between px-1 text-xs font-medium text-navySoft">
-              <span class="font-bold text-navy">Muhammad Abdul Rasyid</span>
-              <span class="text-muted">Purbalingga, Indonesia</span>
+            <div class="h-full overflow-hidden rounded-xl sm:rounded-[20px]">
+              <img
+                id="about-portrait-img"
+                src="./profil.webp"
+                alt="Portrait of Muhammad Abdul Rasyid"
+                width="682"
+                height="1024"
+                class="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02]"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </div>
@@ -689,14 +799,108 @@
         <div class="h-px w-full bg-border" aria-hidden="true"></div>
       </div>
 
-      <!-- ── 03 / Experience Section (2 Clear Career Timelines with Metrics) ─────── -->
-      <section id="experience" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-2">
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">03 / Experience</p>
-          <h2 class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Professional experience</h2>
-        </div>
+      <!-- ── 03 / Experience Section (2 Clear Career Timelines with Core Stack) ── -->
+      <section id="experience" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-12">
+          <div class="flex flex-col gap-6 lg:sticky lg:top-24">
+            <div class="flex flex-col gap-2">
+              <p data-i18n="experience.eyebrow" class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">03 / Experience</p>
+              <h2 data-i18n="experience.heading" class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Professional experience</h2>
+              <p data-i18n="experience.subtitle" class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">
+                Four years across industrial automation systems and distributed Linux clusters.
+              </p>
+            </div>
 
-        <div id="experience-list" class="hidden relative space-y-10 border-l border-border pl-5 sm:pl-8">
+            <!-- Core Stack Hub-and-Spoke Diagram with Real Tool Icons -->
+            <div
+              id="core-stack-card"
+              class="relative h-[17rem] overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-[#DEE7F1] via-[#D6E1EE] to-[#CBD7E6] shadow-soft sm:h-[18.5rem] sm:rounded-[24px]"
+              role="region"
+              aria-label="Core engineering stack diagram"
+            >
+              <svg viewBox="0 0 440 280" class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <circle cx="220" cy="140" r="64" fill="none" stroke="rgba(32, 51, 79, 0.10)" stroke-width="1" />
+                <circle cx="220" cy="140" r="116" fill="none" stroke="rgba(32, 51, 79, 0.08)" stroke-width="1" />
+
+                <!-- Base spoke lines -->
+                <line x1="108" y1="56" x2="220" y2="140" stroke="rgba(32, 51, 79, 0.14)" stroke-width="1.25" />
+                <line x1="332" y1="56" x2="220" y2="140" stroke="rgba(32, 51, 79, 0.14)" stroke-width="1.25" />
+                <line x1="68" y1="140" x2="220" y2="140" stroke="rgba(32, 51, 79, 0.14)" stroke-width="1.25" />
+                <line x1="372" y1="140" x2="220" y2="140" stroke="rgba(32, 51, 79, 0.14)" stroke-width="1.25" />
+                <line x1="108" y1="224" x2="220" y2="140" stroke="rgba(32, 51, 79, 0.14)" stroke-width="1.25" />
+                <line x1="332" y1="224" x2="220" y2="140" stroke="rgba(32, 51, 79, 0.14)" stroke-width="1.25" />
+
+                <!-- Animated telemetry pulses along spokes -->
+                <line x1="108" y1="56" x2="220" y2="140" stroke="#1D64D8" stroke-opacity="0.45" stroke-width="1.5" class="spoke-flow" />
+                <line x1="332" y1="56" x2="220" y2="140" stroke="#1D64D8" stroke-opacity="0.45" stroke-width="1.5" class="spoke-flow" />
+                <line x1="68" y1="140" x2="220" y2="140" stroke="#1D64D8" stroke-opacity="0.45" stroke-width="1.5" class="spoke-flow" />
+                <line x1="372" y1="140" x2="220" y2="140" stroke="#1D64D8" stroke-opacity="0.45" stroke-width="1.5" class="spoke-flow" />
+                <line x1="108" y1="224" x2="220" y2="140" stroke="#1D64D8" stroke-opacity="0.45" stroke-width="1.5" class="spoke-flow" />
+                <line x1="332" y1="224" x2="220" y2="140" stroke="#1D64D8" stroke-opacity="0.45" stroke-width="1.5" class="spoke-flow" />
+              </svg>
+
+              <!-- Central Hub -->
+              <div class="absolute left-1/2 top-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-xl bg-[#162032] px-3.5 py-2 text-xs font-bold text-white shadow-soft ring-4 ring-white/40 sm:px-4 sm:py-2.5 sm:text-sm">
+                <svg class="h-4 w-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="7" rx="2"/>
+                  <rect x="2" y="14" width="20" height="7" rx="2"/>
+                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+                </svg>
+                <span>Core Stack</span>
+              </div>
+
+              <!-- Satellite Nodes with Real Brand Icons -->
+              <div class="stack-node absolute left-[24.5%] top-[20%] z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-lg border border-white/85 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-navy shadow-sm sm:gap-2 sm:px-3 sm:text-xs">
+                <img src="/icons/arduino.svg" alt="" width="18" height="12" class="h-3.5 w-4 shrink-0 object-contain" aria-hidden="true" loading="lazy" decoding="async" />
+                <span>Arduino</span>
+              </div>
+
+              <div class="stack-node absolute left-[75.5%] top-[20%] z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-lg border border-white/85 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-navy shadow-sm sm:gap-2 sm:px-3 sm:text-xs">
+                <img src="/icons/proxmox.svg" alt="" width="16" height="14" class="h-3.5 w-4 shrink-0 object-contain" aria-hidden="true" loading="lazy" decoding="async" />
+                <span>Proxmox</span>
+              </div>
+
+              <div class="stack-node absolute left-[15.5%] top-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-lg border border-white/85 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-navy shadow-sm sm:gap-2 sm:px-3 sm:text-xs">
+                <img src="/icons/python.svg" alt="" width="16" height="16" class="h-4 w-4 shrink-0 object-contain" aria-hidden="true" loading="lazy" decoding="async" />
+                <span>Python</span>
+              </div>
+
+              <div class="stack-node absolute left-[84.5%] top-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-lg border border-white/85 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-navy shadow-sm sm:gap-2 sm:px-3 sm:text-xs">
+                <img src="/icons/linux-tux.svg" alt="" width="14" height="16" class="h-4 w-3.5 shrink-0 object-contain" aria-hidden="true" loading="lazy" decoding="async" />
+                <span>Linux</span>
+              </div>
+
+              <div class="stack-node absolute left-[24.5%] top-[80%] z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-lg border border-white/85 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-navy shadow-sm sm:gap-2 sm:px-3 sm:text-xs">
+                <img src="/icons/docker-icon.svg" alt="" width="18" height="13" class="h-3.5 w-4 shrink-0 object-contain" aria-hidden="true" loading="lazy" decoding="async" />
+                <span>Docker</span>
+              </div>
+
+              <div class="stack-node absolute left-[75.5%] top-[80%] z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-lg border border-white/85 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-navy shadow-sm sm:gap-2 sm:px-3 sm:text-xs">
+                <img src="/icons/mikrotik.svg" alt="" width="15" height="16" class="h-4 w-4 shrink-0 object-contain" aria-hidden="true" loading="lazy" decoding="async" />
+                <span>MikroTik</span>
+              </div>
+
+              <button
+                id="stack-diagram-toggle"
+                type="button"
+                class="btn-motion absolute bottom-3 right-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/85 bg-white/95 text-navySoft shadow-sm backdrop-blur-sm hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+                aria-label="Pause stack diagram animation"
+                aria-pressed="false"
+                title="Pause stack animation"
+              >
+                <svg id="stack-icon-pause" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1"/>
+                  <rect x="14" y="5" width="4" height="14" rx="1"/>
+                </svg>
+                <svg id="stack-icon-play" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,5 19,12 7,19"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="experience-list" class="relative space-y-10 border-l border-border pl-5 sm:pl-8">
           <!-- Role 1: Nov 2024 – Present -->
           <article class="relative">
             <span class="absolute -left-[1.55rem] top-1 h-3.5 w-3.5 rounded-full border-4 border-white bg-blue shadow-soft sm:-left-[1.8rem]"></span>
@@ -706,8 +910,8 @@
             <h3 class="role-title mt-1 text-xl font-bold text-navy sm:text-2xl">Systems Engineer &amp; IoT Developer</h3>
             <p class="role-company mt-0.5 text-sm font-medium text-navySoft sm:text-base">Independent / Freelance</p>
             <ul class="prose-copy text-justify leading-relaxed mt-4 space-y-4 text-sm text-navySoft sm:text-base">
-              <li>• Architecting and maintaining 3-node distributed infrastructure supporting 107+ virtualized instances (16 VMs + 39 LXCs on lab cluster; 12 instances on home lab). Implemented multi-subnet routing with MikroTik and traffic shaping across isolated VLANs. Deployed and maintained full observability stack using Proxmox native dashboard monitoring 120+ host and container metrics in real-time, enabling rapid incident detection and resolution.</li>
-              <li>• Developed CLI automation tools including MarkItDown Converter (Python) to batch-convert technical documentation into structured Markdown—slashing LLM token usage by 85% per upload with sub-5% error rate.</li>
+              <li>• Architecting and maintaining 3-node distributed infrastructure supporting 107+ virtualized instances (16 VMs + 39 LXCs on lab cluster; 12 instances on home lab). Implemented multi-subnet routing with MikroTik and traffic shaping across isolated VLANs. Deployed and maintained full observability stack using Proxmox native dashboard monitoring 120+ host and container metrics in real-time for fast incident detection and resolution.</li>
+              <li>• Developed CLI automation tools including MarkItDown Converter (Python) to batch-convert technical documentation into structured Markdown, cutting LLM token usage by 85% per upload with sub-5% error rate.</li>
               <li>• Automated daily off-site ZFS snapshot backups and container provisioning workflows using Bash IaC, cutting manual disaster recovery time from 45 minutes to under 5 minutes per host.</li>
             </ul>
           </article>
@@ -720,11 +924,12 @@
             <p class="role-company mt-0.5 text-sm font-medium text-navySoft sm:text-base">CV Solusi Arya Prima</p>
             <ul class="prose-copy text-justify leading-relaxed mt-4 space-y-4 text-sm text-navySoft sm:text-base">
               <li>• Engineered and deployed 12+ custom automation systems for industrial clients (manufacturing, material handling, inspection), reducing customer production downtime by an average of 40% and increasing line throughput by 25%.</li>
-              <li>• Performed root-cause analysis on 20+ complex mechanical and electrical systems, delivering hardware and firmware fixes that elevated system uptime from 85% to 99%+ within 6 months.</li>
+              <li>• Performed root-cause analysis on 20+ complex mechanical and electrical systems, shipping hardware and firmware fixes that raised system uptime from 85% to 99%+ within 6 months.</li>
               <li>• Managed end-to-end project delivery across 5 simultaneous client engagements from scoping to production deployment, consistently hitting a 3-month turnaround from kickoff to field handoff.</li>
-              <li>• Authored 15+ comprehensive technical specification documents, electrical schematics, and maintenance procedures—enabling clients to operate independently with zero vendor lock-in.</li>
+              <li>• Authored 15+ comprehensive technical specification documents, electrical schematics, and maintenance procedures so clients can operate independently with zero vendor lock-in.</li>
             </ul>
           </article>
+          </div>
         </div>
       </section>
 
@@ -732,134 +937,169 @@
         <div class="h-px w-full bg-border" aria-hidden="true"></div>
       </div>
 
-      <!-- ── 04 / Technical Expertise (Cleaned Up Tags & Missing Added) ────────── -->
-      <section id="expertise" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
+      <!-- ── 04 / Technical Expertise ────────────────────────────────────────── -->
+      <section id="expertise" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-6 px-4 py-12 sm:scroll-mt-24 sm:px-6 lg:py-14 lg:px-8">
         <div class="flex flex-col gap-2">
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">04 / Expertise</p>
-          <h2 class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Technical expertise</h2>
-          <p class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">Practical engineering proficiencies in virtualization, routing, Linux administration, and embedded IoT.</p>
+          <p data-i18n="expertise.eyebrow" class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">04 / Expertise</p>
+          <h2 data-i18n="expertise.heading" class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Technical expertise</h2>
+          <p data-i18n="expertise.subtitle" class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">Practical engineering proficiencies in virtualization, routing, Linux administration, and embedded IoT.</p>
         </div>
 
-        <div class="grid gap-6 md:auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
+        <div id="expertise-list" class="grid gap-5 md:auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
           <!-- Card 1: Virtualization & Infrastructure -->
-          <div class="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:border-blue sm:rounded-[24px]">
+          <div class="expertise-card group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[24px]">
             <div>
-              <div class="flex min-h-[3.5rem] items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue/10 text-base text-blue">☁️</span>
-                <h3 class="text-base font-bold text-navy sm:text-lg">Virtualization & Infrastructure</h3>
+              <div class="flex min-h-[2.75rem] items-center gap-2.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="7" rx="2"/>
+                    <rect x="2" y="14" width="20" height="7" rx="2"/>
+                    <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+                    <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+                  </svg>
+                </span>
+                <h3 data-i18n="expertise.c1Title" class="expertise-title text-base font-bold text-navy sm:text-lg">Virtualization &amp; Infrastructure</h3>
               </div>
-              <p class="prose-copy text-justify leading-relaxed mt-3 text-xs text-navySoft sm:text-sm">
-                Proxmox VE virtualization architecture for workload isolation, KVM/QEMU virtual machines, lightweight LXC containerization, Bash infrastructure-as-code automation, and centralized ZFS/LVM storage pools with scheduled snapshot backups.
+              <p data-i18n="expertise.c1Desc" class="prose-copy text-justify leading-relaxed mt-2.5 text-xs text-navySoft sm:text-[13px]">
+                Proxmox VE architecture for KVM/QEMU virtual machines, lightweight LXC containers, Bash IaC provisioning, and ZFS/LVM snapshot backups.
               </p>
             </div>
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Proxmox VE</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">KVM / QEMU</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">LXC Containers</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Bash IaC</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">ZFS / LVM</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-3.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Proxmox VE</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">KVM / QEMU</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">LXC Containers</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Bash IaC</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">ZFS / LVM</span>
             </div>
           </div>
 
           <!-- Card 2: Networking & Routing -->
-          <div class="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:border-blue sm:rounded-[24px]">
+          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[24px]">
             <div>
-              <div class="flex min-h-[3.5rem] items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue/10 text-base text-blue">🌐</span>
-                <h3 class="text-base font-bold text-navy sm:text-lg">Networking & Routing</h3>
+              <div class="flex min-h-[2.75rem] items-center gap-2.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="5" rx="1"/>
+                    <rect x="2" y="17" width="6" height="5" rx="1"/>
+                    <rect x="16" y="17" width="6" height="5" rx="1"/>
+                    <path d="M12 7v5M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>
+                  </svg>
+                </span>
+                <h3 data-i18n="expertise.c2Title" class="text-base font-bold text-navy sm:text-lg">Networking &amp; Routing</h3>
               </div>
-              <p class="prose-copy text-justify leading-relaxed mt-3 text-xs text-navySoft sm:text-sm">
-                MikroTik RouterOS configuration, multi-subnet routing design, 802.1Q VLAN segmentation, firewall filter and NAT policies, plus bandwidth shaping (Simple Queue &amp; Queue Tree) for Quality of Service (QoS) optimization.
+              <p data-i18n="expertise.c2Desc" class="prose-copy text-justify leading-relaxed mt-2.5 text-xs text-navySoft sm:text-[13px]">
+                MikroTik RouterOS multi-subnet routing, 802.1Q VLAN segmentation, firewall/NAT policies, and QoS bandwidth shaping.
               </p>
             </div>
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
-              <span class="rounded-full border border-blue/30 bg-blue/10 px-2.5 py-1.5 font-bold text-blue">MikroTik RouterOS</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Multi-Subnet Routing</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">VLAN</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Traffic Shaping</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">QoS</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Firewall / NAT</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-3.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">MikroTik RouterOS</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Multi-Subnet Routing</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">VLAN</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Traffic Shaping</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">QoS</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Firewall / NAT</span>
             </div>
           </div>
 
           <!-- Card 3: Linux Administration & Services -->
-          <div class="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:border-blue sm:rounded-[24px]">
+          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[24px]">
             <div>
-              <div class="flex min-h-[3.5rem] items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue/10 text-base text-blue">🐧</span>
-                <h3 class="text-base font-bold text-navy sm:text-lg">Linux Administration & Services</h3>
+              <div class="flex min-h-[2.75rem] items-center gap-2.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2.5"/>
+                    <polyline points="7 10 10 13 7 16"/>
+                    <line x1="13" y1="16" x2="17" y2="16"/>
+                  </svg>
+                </span>
+                <h3 data-i18n="expertise.c3Title" class="text-base font-bold text-navy sm:text-lg">Linux Administration &amp; Services</h3>
               </div>
-              <p class="prose-copy text-justify leading-relaxed mt-3 text-xs text-navySoft sm:text-sm">
-                Ubuntu and Debian server management: SSH key hardening, fail2ban, UFW/iptables firewall configuration, Nginx reverse proxy with automated SSL/TLS termination (Let's Encrypt), systemd service supervisors, and shell automation scripts.
+              <p data-i18n="expertise.c3Desc" class="prose-copy text-justify leading-relaxed mt-2.5 text-xs text-navySoft sm:text-[13px]">
+                Ubuntu and Debian administration with SSH hardening, fail2ban, UFW rules, Nginx SSL/TLS reverse proxy, and systemd supervision.
               </p>
             </div>
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Ubuntu Server</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Debian</span>
-              <span class="rounded-full border border-blue/30 bg-blue/10 px-2.5 py-1.5 font-bold text-blue">Shell Scripting</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Nginx Reverse Proxy</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">SSL / TLS</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">SSH Hardening</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-3.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Ubuntu Server</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Debian</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Shell Scripting</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Nginx Reverse Proxy</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">SSL / TLS</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">SSH Hardening</span>
             </div>
           </div>
 
           <!-- Card 4: Monitoring & Observability -->
-          <div class="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:border-blue sm:rounded-[24px]">
+          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[24px]">
             <div>
-              <div class="flex min-h-[3.5rem] items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue/10 text-base text-blue">📈</span>
-                <h3 class="text-base font-bold text-navy sm:text-lg">Monitoring & Observability</h3>
+              <div class="flex min-h-[2.75rem] items-center gap-2.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/>
+                  </svg>
+                </span>
+                <h3 data-i18n="expertise.c4Title" class="text-base font-bold text-navy sm:text-lg">Monitoring &amp; Observability</h3>
               </div>
-              <p class="prose-copy text-justify leading-relaxed mt-3 text-xs text-navySoft sm:text-sm">
-                Infrastructure health tracking via Proxmox's native dashboard for real-time CPU, RAM, storage I/O, and container metrics across cluster nodes. Sensor telemetry from IoT edge devices (ESP32 + MQTT) aggregated and visualized alongside host metrics for unified operational visibility.
+              <p data-i18n="expertise.c4Desc" class="prose-copy text-justify leading-relaxed mt-2.5 text-xs text-navySoft sm:text-[13px]">
+                Cluster health tracking via Proxmox native dashboards for CPU, RAM, and storage I/O alongside ESP32 MQTT sensor metrics.
               </p>
             </div>
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
-              <span class="rounded-full border border-blue/30 bg-blue/10 px-2.5 py-1.5 font-bold text-blue">Proxmox Monitoring</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Native Dashboard</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">MQTT Telemetry</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Cluster Health</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Edge-to-Server Metrics</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-3.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Proxmox Monitoring</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Native Dashboard</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">MQTT Telemetry</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Cluster Health</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Edge-to-Server Metrics</span>
             </div>
           </div>
 
           <!-- Card 5: IoT & Embedded Systems -->
-          <div class="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:border-blue sm:rounded-[24px]">
+          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[24px]">
             <div>
-              <div class="flex min-h-[3.5rem] items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue/10 text-base text-blue">⚡</span>
-                <h3 class="text-base font-bold text-navy sm:text-lg">IoT & Embedded Systems</h3>
+              <div class="flex min-h-[2.75rem] items-center gap-2.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                    <rect x="9" y="9" width="6" height="6" rx="0.5"/>
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                  </svg>
+                </span>
+                <h3 data-i18n="expertise.c5Title" class="text-base font-bold text-navy sm:text-lg">IoT &amp; Embedded Systems</h3>
               </div>
-              <p class="prose-copy text-justify leading-relaxed mt-3 text-xs text-navySoft sm:text-sm">
-                Firmware development for ESP32 and Arduino microcontrollers, industrial sensor acquisition (temperature, humidity, telemetry), lightweight pub/sub data transport over MQTT protocols, embedded local HTTP servers, and electro-mechanical interfacing.
+              <p data-i18n="expertise.c5Desc" class="prose-copy text-justify leading-relaxed mt-2.5 text-xs text-navySoft sm:text-[13px]">
+                ESP32 and Arduino firmware for industrial sensors, MQTT pub/sub telemetry, local HTTP servers, and electro-mechanical control.
               </p>
             </div>
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">ESP32</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Arduino</span>
-              <span class="rounded-full border border-blue/30 bg-blue/10 px-2.5 py-1.5 font-bold text-blue">MQTT</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Sensor Telemetry</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Embedded C++</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-3.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">ESP32</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Arduino</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">MQTT</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Sensor Telemetry</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Embedded C++</span>
             </div>
           </div>
 
           <!-- Card 6: Certifications & Engineering Standards -->
-          <div class="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:border-blue sm:rounded-[24px]">
+          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue sm:rounded-[24px]">
             <div>
-              <div class="flex min-h-[3.5rem] items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue/10 text-base text-blue">🏆</span>
-                <h3 class="text-base font-bold text-navy sm:text-lg">Professional Development & Engineering</h3>
+              <div class="flex min-h-[2.75rem] items-center gap-2.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <polyline points="9 12 11 14 15 10"/>
+                  </svg>
+                </span>
+                <h3 data-i18n="expertise.c6Title" class="text-base font-bold text-navy sm:text-lg">Professional Development &amp; Engineering</h3>
               </div>
-              <p class="prose-copy text-justify leading-relaxed mt-3 text-xs text-navySoft sm:text-sm">
-                Completed the <strong>Belajar Linux dari Nol course from ID-Networkers (IDN)</strong>. Applies rigorous version control with Git/GitHub, continuous integration / continuous deployment (CI/CD) pipelines, and reproducible infrastructure-as-code practices.
+              <p data-i18n="expertise.c6Desc" class="prose-copy text-justify leading-relaxed mt-2.5 text-xs text-navySoft sm:text-[13px]">
+                ID-Networkers (IDN) Linux graduate applying Git/GitHub version control, CI/CD pipelines, and reproducible infrastructure-as-code.
               </p>
             </div>
-            <div class="mt-auto flex flex-wrap gap-1.5 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
-              <span class="rounded-full border border-blue/30 bg-blue/10 px-2.5 py-1.5 font-bold text-blue">ID-Networkers Linux</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Git / GitHub</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">CI / CD</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Python CLI</span>
-              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1.5">Infrastructure-as-Code</span>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-3.5 text-[11px] font-medium uppercase tracking-[0.12em] text-navySoft sm:gap-2">
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">ID-Networkers Linux</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Git / GitHub</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">CI / CD</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Python CLI</span>
+              <span class="rounded-full border border-border bg-slate-50 px-2.5 py-1">Infrastructure-as-Code</span>
             </div>
           </div>
         </div>
@@ -870,32 +1110,56 @@
       </div>
 
       <!-- ── 05 / Certificates ─────────────────────────────────────────────────── -->
-      <section id="certificates" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-2">
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">05 / Certificates</p>
-          <h2 class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Certificates &amp; course completions</h2>
-          <p class="prose-copy text-justify leading-relaxed text-xs sm:text-sm">A selection of completed courses and certificates. Open a certificate to view the original document.</p>
+      <section id="certificates" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:gap-10 lg:px-8">
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-4">
+            <p data-i18n="certificates.eyebrow" class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">05 / Certificates</p>
+            <button
+              id="certificate-rotation-toggle"
+              type="button"
+              class="btn-motion hidden items-center gap-1.5 rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-navySoft hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+              aria-label="Auto-play — Pause automatic certificate preview"
+              aria-pressed="false"
+            >
+              <svg class="cert-icon-pause h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1"/>
+                <rect x="14" y="5" width="4" height="14" rx="1"/>
+              </svg>
+              <svg class="cert-icon-play hidden h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="7,5 19,12 7,19"/>
+              </svg>
+              <span class="cert-toggle-label" data-i18n="certificates.autoPlay">Auto-play</span>
+            </button>
+          </div>
+          <h2 class="max-w-3xl text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl lg:text-[2.4rem] lg:leading-[1.15]">
+            <span data-i18n="certificates.headingMain">Systems &amp; cloud training certificates</span>
+            <span data-i18n="certificates.headingMuted" class="font-semibold text-muted">across Linux, routing, AI, and Kubernetes.</span>
+          </h2>
         </div>
-        <div id="certificate-list" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3"></div>
+
+        <div id="certificate-stage" class="grid min-h-[340px] items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div id="certificate-list" class="order-2 divide-y divide-border border-b border-border lg:order-1"></div>
+          <aside id="certificate-preview" class="order-1 lg:sticky lg:top-24 lg:order-2" aria-live="polite"></aside>
+        </div>
       </section>
 
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="h-px w-full bg-border" aria-hidden="true"></div>
       </div>
 
-      <!-- ── 06 / Contact Section (100% English & Anti-Scrape Protected) ───────── -->
+      <!-- ── 06 / Contact Section (Anti-Scrape Protected) ────────────────────── -->
       <section id="contact" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:scroll-mt-24 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-3">
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">06 / Contact</p>
-          <h2 class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Let’s build something reliable.</h2>
-          <p class="prose-copy text-justify leading-relaxed max-w-2xl text-sm sm:text-base lg:text-lg">
-            Open for systems engineering collaborations, Proxmox virtualization setups, MikroTik network engineering, and IoT automation implementations.
+          <p data-i18n="contact.eyebrow" class="text-xs font-semibold uppercase tracking-[0.28em] text-blue">06 / Contact</p>
+          <h2 data-i18n="contact.heading" class="text-2xl font-black tracking-[-0.05em] text-navy sm:text-3xl lg:text-4xl">Get in touch</h2>
+          <p data-i18n="contact.subtitle" class="prose-copy text-justify leading-relaxed max-w-2xl text-sm sm:text-base lg:text-lg">
+            Open for systems engineering work covering Proxmox clusters, MikroTik networks, Linux servers, and IoT automation.
           </p>
         </div>
 
         <div class="grid gap-6 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-4">
           <!-- Card 1: Direct Email -->
-          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue">
+          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue">
             <div>
               <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-surfaceMuted text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -903,59 +1167,60 @@
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
               </div>
-              <h3 class="mt-4 text-base font-bold text-navy">Direct Email</h3>
-              <p class="mt-1 text-xs text-muted">Primary communication channel</p>
-              <p class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Send a direct message or copy address safely with one click.</p>
+              <h3 data-i18n="contact.emailTitle" class="mt-4 text-base font-bold text-navy">Direct Email</h3>
+              <p data-i18n="contact.emailSub" class="mt-1 text-xs text-muted">Primary communication channel</p>
+              <p data-i18n="contact.emailDesc" class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Send a direct message or copy address safely with one click.</p>
             </div>
-            <div class="mt-auto flex min-h-[6.25rem] flex-col justify-start gap-2 pt-5">
+            <div class="mt-auto flex flex-col justify-end gap-2 pt-5">
               <button
                 id="btn-contact-email"
                 type="button"
-                class="inline-flex w-full items-center justify-center rounded-xl bg-blue px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-blueHover"
+                class="btn-motion inline-flex w-full items-center justify-center rounded-xl bg-blue px-3.5 py-2 text-xs font-semibold text-white hover:bg-blueHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
               >
-                <span>Send Email</span>
-                <span class="ml-1.5">&rarr;</span>
+                <span data-i18n="contact.emailBtn">Send Email</span>
+                <span class="ml-1.5 transition-transform duration-150 group-hover:translate-x-0.5">&rarr;</span>
               </button>
               <button
                 id="btn-copy-email"
                 type="button"
-                class="inline-flex w-full items-center justify-center rounded-xl border border-border bg-slate-50 px-3.5 py-1.5 text-[11px] font-medium text-navySoft transition-colors duration-200 hover:border-blue hover:text-blue"
+                class="btn-motion inline-flex w-full items-center justify-center rounded-xl border border-border bg-slate-50 px-3.5 py-1.5 text-[11px] font-medium text-navySoft hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
               >
-                <span class="copy-label">Copy Email Address</span>
+                <span class="copy-label" data-i18n="contact.copyBtn">Copy Email Address</span>
               </button>
             </div>
           </div>
 
           <!-- Card 2: WhatsApp Business -->
-          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue">
+          <div class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue">
             <div>
               <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-surfaceMuted text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
               </div>
-              <h3 class="mt-4 text-base font-bold text-navy">WhatsApp</h3>
-              <p class="mt-1 text-xs text-muted">Rapid consultation &amp; messaging</p>
-              <p class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Fast response for engineering inquiries and system architecture discussions.</p>
+              <h3 data-i18n="contact.waTitle" class="mt-4 text-base font-bold text-navy">WhatsApp</h3>
+              <p data-i18n="contact.waSub" class="mt-1 text-xs text-muted">Rapid consultation &amp; messaging</p>
+              <p data-i18n="contact.waDesc" class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Fast response for engineering inquiries and system architecture discussions.</p>
             </div>
-            <div class="mt-auto flex min-h-[6.25rem] flex-col justify-start pt-5">
+            <div class="mt-auto flex flex-col justify-end pt-5">
               <button
                 id="btn-contact-wa"
                 type="button"
-                class="inline-flex w-full items-center justify-center rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-navySoft"
+                class="btn-motion inline-flex w-full items-center justify-center rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-navySoft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
               >
-                <span>Start WhatsApp Chat</span>
-                <span class="ml-1.5">&rarr;</span>
+                <span data-i18n="contact.waBtn">Start WhatsApp Chat</span>
+                <span class="ml-1.5 transition-transform duration-150 group-hover:translate-x-0.5">&rarr;</span>
               </button>
             </div>
           </div>
 
           <!-- Card 3: GitHub -->
           <a
+            id="contact-github-card"
             href="https://github.com/MASR170902"
             target="_blank"
-            rel="noreferrer"
-            class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue"
+            rel="noopener noreferrer"
+            class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
           >
             <div>
               <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-surfaceMuted text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
@@ -963,22 +1228,23 @@
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
               </div>
-              <h3 class="mt-4 text-base font-bold text-navy">GitHub</h3>
-              <p class="mt-1 text-xs text-muted">Open source &amp; repositories</p>
-              <p class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Explore source repositories for Proxmox automation, CLI pipelines, and lab projects.</p>
+              <h3 data-i18n="contact.ghTitle" class="mt-4 text-base font-bold text-navy">GitHub</h3>
+              <p data-i18n="contact.ghSub" class="mt-1 text-xs text-muted">Open source &amp; repositories</p>
+              <p data-i18n="contact.ghDesc" class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Explore source repositories for Proxmox automation, CLI pipelines, and lab projects.</p>
             </div>
-            <div class="mt-auto flex min-h-[6.25rem] items-start pt-5 text-xs font-semibold text-blue transition-colors duration-200 group-hover:text-blueHover">
-              <span>Open GitHub Profile</span>
+            <div class="mt-auto flex items-center pt-5 text-xs font-semibold text-blue transition-colors duration-200 group-hover:text-blueHover">
+              <span data-i18n="contact.ghBtn">Open GitHub Profile</span>
               <span class="ml-1 transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
             </div>
           </a>
 
           <!-- Card 4: LinkedIn -->
           <a
+            id="contact-linkedin-card"
             href="https://www.linkedin.com/in/muhammadabdulrasyid-dev/"
             target="_blank"
-            rel="noreferrer"
-            class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-blue"
+            rel="noopener noreferrer"
+            class="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
           >
             <div>
               <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-surfaceMuted text-blue transition-colors duration-200 group-hover:bg-blue group-hover:text-white">
@@ -986,12 +1252,12 @@
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.762-2.5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                 </svg>
               </div>
-              <h3 class="mt-4 text-base font-bold text-navy">LinkedIn</h3>
-              <p class="mt-1 text-xs text-muted">Professional network &amp; career</p>
-              <p class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Professional connections, verified credentials, and career recommendations.</p>
+              <h3 data-i18n="contact.liTitle" class="mt-4 text-base font-bold text-navy">LinkedIn</h3>
+              <p data-i18n="contact.liSub" class="mt-1 text-xs text-muted">Professional network &amp; career</p>
+              <p data-i18n="contact.liDesc" class="contact-card-copy prose-copy text-justify leading-relaxed mt-2 text-xs text-navySoft">Career history and engineering credentials on LinkedIn.</p>
             </div>
-            <div class="mt-auto flex min-h-[6.25rem] items-start pt-5 text-xs font-semibold text-blue transition-colors duration-200 group-hover:text-blueHover">
-              <span>View LinkedIn Profile</span>
+            <div class="mt-auto flex items-center pt-5 text-xs font-semibold text-blue transition-colors duration-200 group-hover:text-blueHover">
+              <span data-i18n="contact.liBtn">View LinkedIn Profile</span>
               <span class="ml-1 transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
             </div>
           </a>
@@ -1002,16 +1268,16 @@
     <!-- ── Footer ────────────────────────────────────────────────────────────── -->
     <footer class="border-t border-border bg-white">
       <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-navySoft sm:px-6 md:flex-row lg:px-8">
-        <p>© <span id="year"></span> Muhammad Abdul Rasyid. All rights reserved.</p>
+        <p>© <span id="year"></span> <span id="footer-owner-name">Muhammad Abdul Rasyid</span>. <span data-i18n="footer.rights">All rights reserved.</span></p>
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium sm:text-sm">
-          <a href="#projects" class="transition-colors duration-200 hover:text-blue">Projects</a>
-          <a href="#about" class="transition-colors duration-200 hover:text-blue">About</a>
-          <a href="#experience" class="transition-colors duration-200 hover:text-blue">Experience</a>
-          <a href="#expertise" class="transition-colors duration-200 hover:text-blue">Expertise</a>
-          <a href="#certificates" class="transition-colors duration-200 hover:text-blue">Certificates</a>
-          <a href="#contact" class="transition-colors duration-200 hover:text-blue">Contact</a>
-          <a href="https://github.com/MASR170902" target="_blank" rel="noreferrer" class="transition-colors duration-200 hover:text-blue">GitHub</a>
-          <a href="/admin" class="text-muted transition-colors duration-200 hover:text-blue">Admin</a>
+          <a href="#projects" data-i18n="nav.projects" class="transition-colors duration-200 hover:text-blue">Projects</a>
+          <a href="#about" data-i18n="nav.about" class="transition-colors duration-200 hover:text-blue">About</a>
+          <a href="#experience" data-i18n="nav.experience" class="transition-colors duration-200 hover:text-blue">Experience</a>
+          <a href="#expertise" data-i18n="nav.expertise" class="transition-colors duration-200 hover:text-blue">Expertise</a>
+          <a href="#certificates" data-i18n="nav.certificates" class="transition-colors duration-200 hover:text-blue">Certificates</a>
+          <a href="#contact" data-i18n="nav.contact" class="transition-colors duration-200 hover:text-blue">Contact</a>
+          <a id="footer-github-link" href="https://github.com/MASR170902" target="_blank" rel="noopener noreferrer" class="transition-colors duration-200 hover:text-blue">GitHub</a>
+          <a href="/admin" data-i18n="footer.admin" class="text-muted transition-colors duration-200 hover:text-blue">Admin</a>
         </div>
       </div>
     </footer>

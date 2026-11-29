@@ -6,7 +6,44 @@ import { getProtectedEmail, getProtectedPhone } from './contactDetails.js';
  * Every line is placed manually with one line-height rule, so spacing is
  * predictable and does not depend on jsPDF's lineHeightFactor.
  */
-export async function generateAndDownloadCV() {
+export async function generateAndDownloadCV({ content = null, lang = null } = {}) {
+  const site = content?.site || null;
+  const resolvedLang = lang || (document.documentElement.lang === 'id' ? 'id' : 'en');
+  const isIndonesian = resolvedLang === 'id';
+  const rawFullName = (site?.hero?.fullName || '').replace(/[\r\n]+/g, ' ').trim();
+  const fullName = rawFullName
+    || document.querySelector('#about-portrait-img, #about img[alt^="Portrait of"]')?.alt.replace(/^Portrait of\s+/i, '').trim()
+    || 'Muhammad Abdul Rasyid';
+  const safeFileSlug = fullName.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'Portfolio';
+
+  const cvText = isIndonesian
+    ? {
+        summaryHeading: 'Ringkasan Profesional',
+        summaryFallback: 'Systems engineer dengan keahlian di mikrokontroler embedded, virtualisasi Proxmox VE, routing multi-subnet MikroTik, dan infrastruktur Linux.',
+        experienceHeading: 'Pengalaman Profesional',
+        projectsHeading: 'Proyek Rekayasa Pilihan',
+        expertiseHeading: 'Keahlian Teknis Utama',
+        certificatesHeading: 'Sertifikat & Pelatihan',
+        credentialLabel: 'Nomor Sertifikat',
+        viewCertificate: 'Lihat sertifikat',
+        verifyOnline: 'Verifikasi online',
+        pageOf: (page, total) => `Halaman ${page} dari ${total}`,
+        fileName: `CV_${safeFileSlug}_ID.pdf`
+      }
+    : {
+        summaryHeading: 'Professional Summary',
+        summaryFallback: 'Systems engineer with expertise across embedded microcontrollers, Proxmox VE virtualization, multi-subnet MikroTik routing, and Linux infrastructure.',
+        experienceHeading: 'Professional Experience',
+        projectsHeading: 'Featured Technical Projects',
+        expertiseHeading: 'Core Technical Proficiencies',
+        certificatesHeading: 'Certificates & Course Completions',
+        credentialLabel: 'Credential ID',
+        viewCertificate: 'View certificate',
+        verifyOnline: 'Verify online',
+        pageOf: (page, total) => `Page ${page} of ${total}`,
+        fileName: `CV_${safeFileSlug}.pdf`
+      };
+
   const doc = new jsPDF({ format: 'a4', unit: 'mm', orientation: 'portrait' });
 
   // ── Page geometry ───────────────────────────────────────────────────────────
@@ -157,8 +194,9 @@ export async function generateAndDownloadCV() {
   const headerTop = y;
 
   let photo = null;
-  const imgEl = document.querySelector('#about img[src*="profil"]');
-  if (imgEl) photo = await loadImageAsBase64(imgEl.currentSrc || imgEl.src);
+  const imgEl = document.querySelector('#about-portrait-img, #about img');
+  const portraitSrc = imgEl?.currentSrc || imgEl?.src || site?.about?.portraitUrl || '';
+  if (portraitSrc) photo = await loadImageAsBase64(portraitSrc);
   if (!photo) photo = await loadImageAsBase64('./profil.webp');
 
   if (photo) {
@@ -196,7 +234,7 @@ export async function generateAndDownloadCV() {
 
   font('bold', SIZE.name, NAVY);
   y += lh(SIZE.name);
-  drawLine(clean(document.querySelector('#about img[alt^="Portrait of"]')?.alt.replace(/^Portrait of\s+/i, '')) || 'MUHAMMAD ABDUL RASYID', MARGIN_X);
+  drawLine(clean(fullName), MARGIN_X);
 
   font('bold', SIZE.role, BLUE);
   roleLines.forEach((line) => {
@@ -206,13 +244,20 @@ export async function generateAndDownloadCV() {
 
   y += GAP.sm;
   font('normal', SIZE.meta, MUTED);
-  const location = clean(document.querySelector('[data-cv-location]')?.dataset.cvLocation);
-  const socialLinks = Array.from(document.querySelectorAll('#hero a[href^="https://"]'))
+  const location = clean(document.querySelector('[data-cv-location]')?.dataset.cvLocation)
+    || clean(isIndonesian ? (site?.hero?.locationLabelId || site?.hero?.locationLabel) : site?.hero?.locationLabel);
+  const email = clean(site?.contact?.email) || getProtectedEmail();
+  const phone = clean(site?.contact?.phoneDisplay) || getProtectedPhone();
+  const configuredSocials = [site?.contact?.githubUrl, site?.contact?.linkedinUrl]
+    .filter((url) => typeof url === 'string' && /^https?:\/\//i.test(url))
+    .map((url) => clean(url.replace(/^https?:\/\//i, '').replace(/\/$/, '')));
+  const domSocialLinks = Array.from(document.querySelectorAll('#hero a[href^="https://"]'))
     .map((link) => clean(link.href.replace(/^https:\/\//, '').replace(/\/$/, '')))
     .filter(Boolean);
+  const socialLinks = configuredSocials.length ? configuredSocials : domSocialLinks;
   [
     location,
-    `${getProtectedEmail()}  |  ${getProtectedPhone()}`,
+    [email, phone].filter(Boolean).join('  |  '),
     socialLinks.join('  |  ')
   ].filter(Boolean).forEach((txt) => {
     y += lh(SIZE.meta);
@@ -229,7 +274,7 @@ export async function generateAndDownloadCV() {
   doc.line(MARGIN_X, y, RIGHT_X, y);
 
   // ── 2. Professional Summary ─────────────────────────────────────────────────
-  sectionHeader('Professional Summary');
+  sectionHeader(cvText.summaryHeading);
 
   const aboutParagraphs = Array.from(document.querySelectorAll('#about .about-copy p'))
     .map((p) => p.textContent.replace(/\s+/g, ' ').trim())
@@ -240,12 +285,12 @@ export async function generateAndDownloadCV() {
         clean(document.querySelector('#hero .prose-copy')?.textContent),
         ...aboutParagraphs
       ].filter(Boolean).join(' ')
-    : 'Systems engineer with expertise across embedded microcontrollers, Proxmox VE virtualization, multi-subnet MikroTik routing, and Linux infrastructure.';
+    : cvText.summaryFallback;
 
   paragraph(summary);
 
   // ── 3. Professional Experience ──────────────────────────────────────────────
-  sectionHeader('Professional Experience');
+  sectionHeader(cvText.experienceHeading);
 
   const roles = Array.from(document.querySelectorAll('#experience article'));
   roles.forEach((article, idx) => {
@@ -283,7 +328,7 @@ export async function generateAndDownloadCV() {
   });
 
   // ── 4. Featured Projects ────────────────────────────────────────────────────
-  sectionHeader('Featured Technical Projects');
+  sectionHeader(cvText.projectsHeading);
 
   const projects = Array.from(document.querySelectorAll('#projects article'));
   projects.forEach((article, idx) => {
@@ -291,7 +336,7 @@ export async function generateAndDownloadCV() {
     const titleLines = doc.splitTextToSize(title, CONTENT_W);
     const raw = clean(article.querySelector('.project-description')?.textContent || article.querySelector('p.mt-2\\.5')?.textContent);
     const desc = raw;
-    const category = clean(article.querySelector('.p-6 div > span.rounded-full')?.textContent);
+    const category = clean(article.querySelector('.project-category, .p-6 div > span.rounded-full')?.textContent);
     const projectLinks = Array.from(article.querySelectorAll('a[href^="https://"]'))
       .map((link) => ({
         label: clean(link.textContent.replace(/[\u2197\u2192]/g, '').trim()) || 'Project link',
@@ -350,38 +395,40 @@ export async function generateAndDownloadCV() {
   });
 
   // ── 5. Expertise ────────────────────────────────────────────────────────────
-  sectionHeader('Core Technical Proficiencies');
+  sectionHeader(cvText.expertiseHeading);
 
-  const cards = Array.from(document.querySelectorAll('#expertise .rounded-2xl'))
+  const cards = Array.from(document.querySelectorAll('#expertise-list .expertise-card, #expertise .rounded-2xl'))
     .map((card) => ({
-      name: clean(card.querySelector('h3')?.textContent),
+      name: clean(card.querySelector('.expertise-title, h3')?.textContent),
       skills: Array.from(card.querySelectorAll('span.rounded-full')).map((s) => clean(s.textContent)).filter(Boolean)
     }))
     .filter((c) => c.name);
 
-  // One shared label column keeps every skill list on the same left edge
-  font('bold', SIZE.body, NAVY);
-  const labelW = Math.max(...cards.map((c) => doc.getTextWidth(`${c.name}:`))) + 3;
-  const skillsW = CONTENT_W - labelW;
-
-  cards.forEach((c, i) => {
-    if (i > 0) y += GAP.xs + 0.8;
-    font('normal', SIZE.body, BODY);
-    const lines = doc.splitTextToSize(c.skills.join('  \u2022  '), skillsW);
-    ensureSpace(lh(SIZE.body) * lines.length);
-
+  if (cards.length) {
+    // One shared label column keeps every skill list on the same left edge
     font('bold', SIZE.body, NAVY);
-    doc.text(`${c.name}:`, MARGIN_X, y + lh(SIZE.body));
+    const labelW = Math.max(...cards.map((c) => doc.getTextWidth(`${c.name}:`))) + 3;
+    const skillsW = CONTENT_W - labelW;
 
-    font('normal', SIZE.body, BODY);
-    lines.forEach((ln) => {
-      y += lh(SIZE.body);
-      doc.text(ln, MARGIN_X + labelW, y);
+    cards.forEach((c, i) => {
+      if (i > 0) y += GAP.xs + 0.8;
+      font('normal', SIZE.body, BODY);
+      const lines = doc.splitTextToSize(c.skills.join('  \u2022  '), skillsW);
+      ensureSpace(lh(SIZE.body) * lines.length);
+
+      font('bold', SIZE.body, NAVY);
+      doc.text(`${c.name}:`, MARGIN_X, y + lh(SIZE.body));
+
+      font('normal', SIZE.body, BODY);
+      lines.forEach((ln) => {
+        y += lh(SIZE.body);
+        doc.text(ln, MARGIN_X + labelW, y);
+      });
     });
-  });
+  }
 
   // ── 6. Certificates ─────────────────────────────────────────────────────────
-  sectionHeader('Certificates & Course Completions');
+  sectionHeader(cvText.certificatesHeading);
 
   const certificates = Array.from(document.querySelectorAll('#certificate-list .certificate-item'))
     .map((article) => ({
@@ -400,7 +447,7 @@ export async function generateAndDownloadCV() {
     const details = [
       certificate.issuer,
       certificate.date,
-      certificate.credentialId ? `Credential ID: ${certificate.credentialId}` : ''
+      certificate.credentialId ? `${cvText.credentialLabel}: ${certificate.credentialId}` : ''
     ].filter(Boolean).join('  |  ');
     const detailLines = doc.splitTextToSize(clean(details), CONTENT_W);
     const noteLines = certificate.note ? doc.splitTextToSize(clean(certificate.note), CONTENT_W) : [];
@@ -439,14 +486,19 @@ export async function generateAndDownloadCV() {
     font('bold', SIZE.tag, BLUE);
     y += lh(SIZE.tag);
     if (certificate.fileUrl) {
-      doc.text('View certificate', MARGIN_X, y, { url: certificate.fileUrl });
+      doc.text(cvText.viewCertificate, MARGIN_X, y, { url: certificate.fileUrl });
     }
     if (certificate.verificationUrl) {
-      const verifyLabel = 'Verify online';
-      const linkX = MARGIN_X + doc.getTextWidth('View certificate') + 6;
+      const verifyLabel = cvText.verifyOnline;
+      const linkX = MARGIN_X + doc.getTextWidth(cvText.viewCertificate) + 6;
       doc.text(verifyLabel, linkX, y, { url: certificate.verificationUrl });
     }
   });
+
+  const footerSiteUrl =
+    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? 'https://abdulrasyid.my.id/'
+      : `${window.location.origin}/`;
 
   // ── 7. Footer on every page ─────────────────────────────────────────────────
   const total = doc.getNumberOfPages();
@@ -456,9 +508,9 @@ export async function generateAndDownloadCV() {
     doc.setLineWidth(0.2);
     doc.line(MARGIN_X, PAGE_H - 12, RIGHT_X, PAGE_H - 12);
     font('normal', 7.5, MUTED);
-    doc.text('Muhammad Abdul Rasyid  |  Curriculum Vitae  |  https://abdulrasyid.my.id/', MARGIN_X, PAGE_H - 8);
-    doc.text(`Page ${i} of ${total}`, RIGHT_X, PAGE_H - 8, { align: 'right' });
+    doc.text(`${clean(fullName)}  |  Curriculum Vitae  |  ${footerSiteUrl}`, MARGIN_X, PAGE_H - 8);
+    doc.text(cvText.pageOf(i, total), RIGHT_X, PAGE_H - 8, { align: 'right' });
   }
 
-  doc.save('CV_Muhammad_Abdul_Rasyid.pdf');
+  doc.save(cvText.fileName);
 }

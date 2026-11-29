@@ -55,6 +55,7 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   assert.equal(response.status, 401);
 
   response = await get('/api/auth/session');
+  assert.equal(response.headers.get('cache-control'), 'no-store');
   let cookie = response.headers.get('set-cookie')?.split(';', 1)[0];
   let session = await response.json();
   assert.ok(cookie);
@@ -80,6 +81,7 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   assert.equal(response.status, 401);
   response = await get('/api/admin/content', { headers: { cookie } });
   assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
 
   response = await get('/api/admin/content/projects', {
     method: 'POST',
@@ -134,6 +136,24 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   });
   assert.equal(response.status, 400);
 
+  response = await get('/api/admin/content/projects', {
+    method: 'POST',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify({
+      title: 'Traversal Project',
+      category: 'Test',
+      description: 'Traversal image path is rejected.',
+      tags: [],
+      links: [],
+      imageUrl: '/uploads/../../secret.png'
+    })
+  });
+  assert.equal(response.status, 400);
+
   response = await get(`/api/admin/content/projects/${project.id}`, {
     method: 'DELETE',
     headers: { cookie, 'x-csrf-token': session.csrfToken }
@@ -184,6 +204,121 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   assert.equal(updatedContent.experiences.length, initialContent.experiences.length + 1);
   assert.equal(updatedContent.experiences[0].id, experience.id);
   assert.equal(updatedContent.certificates.length, initialContent.certificates.length + 1);
+  assert.ok(Array.isArray(updatedContent.expertises) && updatedContent.expertises.length >= 6);
+  assert.ok(updatedContent.site?.hero?.fullName);
+
+  // Expertise CRUD and reorder
+  response = await get('/api/admin/content/expertises', {
+    method: 'POST',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify({
+      icon: 'server',
+      title: 'Cloud Security',
+      titleId: 'Keamanan Cloud',
+      description: 'System hardening and WireGuard zero-trust tunnels.',
+      descriptionId: 'Pengamanan sistem dan tunnel WireGuard.',
+      tags: ['WireGuard', 'Audit']
+    })
+  });
+  assert.equal(response.status, 201);
+  const createdExpertise = await response.json();
+  assert.equal(createdExpertise.titleId, 'Keamanan Cloud');
+
+  const reorderedIds = [...updatedContent.expertises.map((e) => e.id).reverse(), createdExpertise.id];
+  response = await get('/api/admin/content/expertises/reorder', {
+    method: 'PUT',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify({ orderedIds: reorderedIds })
+  });
+  assert.equal(response.status, 200);
+  const reorderResult = await response.json();
+  assert.deepEqual(reorderResult.orderedIds, reorderedIds);
+
+  const verifyOrderRes = await get('/api/content');
+  const verifiedOrderContent = await verifyOrderRes.json();
+  assert.equal(verifiedOrderContent.expertises[0].id, reorderedIds[0]);
+
+  response = await get(`/api/admin/content/expertises/${createdExpertise.id}`, {
+    method: 'DELETE',
+    headers: { cookie, 'x-csrf-token': session.csrfToken }
+  });
+  assert.equal(response.status, 204);
+
+  // Site-wide settings update and validation rejection
+  const nextSite = {
+    ...updatedContent.site,
+    hero: {
+      ...updatedContent.site.hero,
+      fullName: 'Muhammad Abdul Rasyid Edited'
+    },
+    contact: {
+      ...updatedContent.site.contact,
+      email: 'updated@example.com'
+    }
+  };
+  response = await get('/api/admin/site', {
+    method: 'PUT',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify(nextSite)
+  });
+  assert.equal(response.status, 200);
+  const savedSite = await response.json();
+  assert.equal(savedSite.hero.fullName, 'Muhammad Abdul Rasyid Edited');
+  assert.equal(savedSite.contact.email, 'updated@example.com');
+
+  response = await get('/api/admin/site', {
+    method: 'PUT',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify({
+      ...nextSite,
+      contact: { ...nextSite.contact, email: 'not-an-email' }
+    })
+  });
+  assert.equal(response.status, 400);
+
+  response = await get('/api/admin/site', {
+    method: 'PUT',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify({
+      ...nextSite,
+      contact: { ...nextSite.contact, githubUrl: 'javascript:alert(1)' }
+    })
+  });
+  assert.equal(response.status, 400);
+
+  response = await get('/api/admin/site', {
+    method: 'PUT',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify({
+      ...nextSite,
+      about: { ...nextSite.about, portraitUrl: '/uploads/../../secret.png' }
+    })
+  });
+  assert.equal(response.status, 400);
 
   const png = fs.readFileSync(path.resolve('public/certificates/linux-course-certificate-preview.png'));
   const uploadBody = new FormData();
@@ -209,6 +344,9 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   response = await get(uploaded.url);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('content-type'), 'image/png');
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin');
+  assert.match(response.headers.get('content-security-policy'), /default-src 'none'/);
 
   response = await get('/api/auth/logout', {
     method: 'POST',
@@ -216,5 +354,17 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   });
   assert.equal(response.status, 204);
   response = await get('/api/admin/content', { headers: { cookie } });
+  assert.equal(response.status, 401);
+  response = await get('/api/admin/site', {
+    method: 'PUT',
+    headers: { cookie, 'content-type': 'application/json' },
+    body: JSON.stringify({})
+  });
+  assert.equal(response.status, 401);
+  response = await get('/api/admin/content/expertises/reorder', {
+    method: 'PUT',
+    headers: { cookie, 'content-type': 'application/json' },
+    body: JSON.stringify({ ids: [] })
+  });
   assert.equal(response.status, 401);
 });

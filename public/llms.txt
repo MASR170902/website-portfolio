@@ -1,10 +1,10 @@
 # Muhammad Abdul Rasyid - Engineering Portfolio
 
-> Systems Engineer, Robotics Engineer, and IoT Developer specializing in Proxmox VE distributed infrastructure, native observability, MikroTik networking, Linux server administration, and embedded IoT systems.
+> System Administrator (Sysadmin), Systems Engineer, Robotics Engineer, and IoT Developer specializing in Proxmox VE distributed infrastructure, native observability, MikroTik networking, Linux server administration, and embedded IoT systems.
 
 ## Summary
 
-Muhammad Abdul Rasyid is a systems engineer based in Purbalingga, Central Java, Indonesia. His work bridges physical embedded hardware and robust server infrastructure with a core focus on production reliability, infrastructure-as-code automation, and centralized native monitoring.
+Muhammad Abdul Rasyid is a Linux sysadmin, systems engineer, and robotics engineer based in Purbalingga, Central Java, Indonesia. His work bridges physical embedded hardware and robust server infrastructure with a core focus on production reliability, infrastructure-as-code automation, and centralized native monitoring.
 
 ## Core Navigation
 

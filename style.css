@@ -8,10 +8,15 @@
   --surface-muted: #e8edf4;
   --navy: #20334f;
   --navy-soft: #344761;
-  --blue: #2676f3;
-  --blue-hover: #1d5fc7;
+  --blue: #1d64d8;
+  --blue-hover: #164eb0;
   --border: #d7dee8;
-  --muted: #66758a;
+  --muted: #58667a;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
 }
 
 html {
@@ -75,25 +80,166 @@ img {
   animation: flowPackets 1.2s linear infinite;
 }
 
-@keyframes pulseLive {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.4);
+.diagram-paused .pipeline-flow,
+.stack-paused .spoke-flow {
+  animation-play-state: paused;
+}
+
+.spoke-flow {
+  stroke-dasharray: 5 7;
+  animation: flowPackets 1.4s linear infinite;
+}
+
+.stack-node {
+  transition: transform 200ms var(--m-ease), box-shadow 200ms var(--m-ease), border-color 200ms var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stack-node:hover {
+    transform: translate(-50%, calc(-50% - 2px));
+    border-color: rgba(29, 100, 216, 0.45);
+    box-shadow: 0 8px 18px rgba(32, 51, 79, 0.12);
   }
 }
 
-.pulse-ring {
-  transform-origin: 20px 17px;
-  animation: pulseLive 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.arch-node {
+  transition: transform 200ms var(--m-ease), filter 200ms var(--m-ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-node:hover {
+    transform: translateY(-1.5px);
+    filter: drop-shadow(0 4px 10px rgba(32, 51, 79, 0.1));
+  }
+}
+
+/* ── Nav Underline & Button Micro-Interactions ──────────────────────────── */
+.nav-link {
+  position: relative;
+  transition: color var(--m-in) var(--m-ease);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--m-in) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.btn-motion {
+  transition:
+    transform var(--m-in) var(--m-ease),
+    background-color var(--m-in) var(--m-ease),
+    border-color var(--m-in) var(--m-ease),
+    color var(--m-in) var(--m-ease),
+    box-shadow var(--m-in) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-motion:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-motion:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+/* ── Hero Entrance & Scroll Reveal (Progressive, Never Traps Content) ───── */
+.js-motion .hero-enter-item {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.js-motion .hero-enter-item.is-entered {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 540ms var(--m-ease-enter) var(--enter-delay, 0ms),
+    transform 540ms var(--m-ease-enter) var(--enter-delay, 0ms);
+}
+
+.js-motion .hero-enter-media {
+  opacity: 0;
+  transform: scale(0.985) translateY(8px);
+}
+
+.js-motion .hero-enter-media.is-entered {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 720ms var(--m-ease-enter) 140ms,
+    transform 720ms var(--m-ease-enter) 140ms;
+}
+
+@keyframes certificatePreviewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.certificate-preview-enter {
+  animation: certificatePreviewIn 380ms var(--m-ease-enter) both;
+}
+
+@keyframes certificateProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.certificate-progress-bar {
+  transform-origin: left center;
+  animation: certificateProgressFill var(--cert-duration, 4000ms) linear forwards;
+}
+
+.certificate-progress-bar.is-paused {
+  animation-play-state: paused;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #1d64d8;
+  outline-offset: 2px;
+  scroll-margin-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .js-motion .hero-enter-item,
+  .js-motion .hero-enter-media {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *, *::before, *::after {
