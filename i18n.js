@@ -43,7 +43,9 @@ const TRANSLATIONS = {
       heading: 'Featured engineering projects',
       subtitle: 'Implementations across Proxmox clusters, MikroTik networks, Linux hosts, and CLI tools.',
       selfHostedLab: 'Self-Hosted Lab',
-      activeDeployment: 'ACTIVE DEPLOYMENT'
+      activeDeployment: 'ACTIVE DEPLOYMENT',
+      previewImage: 'Preview full screenshot',
+      closePreview: 'Close screenshot preview'
     },
     about: {
       eyebrow: '02 / About',
@@ -176,7 +178,9 @@ const TRANSLATIONS = {
       heading: 'Proyek rekayasa pilihan',
       subtitle: 'Implementasi pada cluster Proxmox, jaringan MikroTik, server Linux, dan utilitas CLI.',
       selfHostedLab: 'Lab Mandiri',
-      activeDeployment: 'TERPASANG AKTIF'
+      activeDeployment: 'TERPASANG AKTIF',
+      previewImage: 'Lihat ukuran penuh tangkapan layar',
+      closePreview: 'Tutup pratinjau gambar'
     },
     about: {
       eyebrow: '02 / Tentang',

@@ -175,6 +175,86 @@ function createExternalLink(link, className) {
   return anchor;
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const lightboxDialog = document.querySelector('#project-lightbox');
+const lightboxTitle = document.querySelector('#lightbox-title');
+const lightboxCategory = document.querySelector('#lightbox-category');
+const lightboxCloseBtn = document.querySelector('#lightbox-close');
+const lightboxStage = document.querySelector('#lightbox-stage');
+let lastLightboxTrigger = null;
+
+function createExpandIcon() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'h-4 w-4');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  [
+    ['polyline', { points: '15 3 21 3 21 9' }],
+    ['polyline', { points: '9 21 3 21 3 15' }],
+    ['line', { x1: '21', y1: '3', x2: '14', y2: '10' }],
+    ['line', { x1: '3', y1: '21', x2: '10', y2: '14' }]
+  ].forEach(([tag, attrs]) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    svg.append(node);
+  });
+  return svg;
+}
+
+function closeProjectLightbox() {
+  if (!lightboxDialog) return;
+  if (lightboxDialog.open) {
+    lightboxDialog.close();
+  }
+}
+
+function openProjectLightbox({ src, title, category, trigger }) {
+  if (!lightboxDialog || !lightboxStage || !src) return;
+  lastLightboxTrigger = trigger || null;
+  const copy = getCopy(currentLang);
+  if (lightboxTitle) lightboxTitle.textContent = title || '';
+  if (lightboxCategory) {
+    lightboxCategory.textContent = category || '';
+    lightboxCategory.classList.toggle('hidden', !category);
+  }
+  if (lightboxCloseBtn) {
+    lightboxCloseBtn.setAttribute('aria-label', copy.projects.closePreview);
+  }
+
+  const fullImage = document.createElement('img');
+  fullImage.src = src;
+  fullImage.alt = title || 'Project screenshot';
+  fullImage.className = 'max-h-[calc(90vh-7.5rem)] w-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain shadow-sm';
+  fullImage.decoding = 'async';
+  lightboxStage.replaceChildren(fullImage);
+
+  document.body.classList.add('overflow-hidden');
+  if (typeof lightboxDialog.showModal === 'function') {
+    lightboxDialog.showModal();
+  }
+  lightboxCloseBtn?.focus();
+}
+
+if (lightboxDialog) {
+  lightboxCloseBtn?.addEventListener('click', closeProjectLightbox);
+  lightboxDialog.addEventListener('click', (e) => {
+    if (e.target === lightboxDialog) {
+      closeProjectLightbox();
+    }
+  });
+  lightboxDialog.addEventListener('close', () => {
+    document.body.classList.remove('overflow-hidden');
+    lightboxStage?.replaceChildren();
+    lastLightboxTrigger?.focus();
+    lastLightboxTrigger = null;
+  });
+}
+
 function renderProjects(projects) {
   const copy = getCopy(currentLang);
   const cards = projects.map((rawProject) => {
@@ -186,21 +266,41 @@ function renderProjects(projects) {
     const savedVisual = staticProjectVisuals.get(project.id);
 
     if (project.imageUrl) {
-      const visual = document.createElement('div');
-      visual.className = 'flex min-h-[10.5rem] items-center justify-center overflow-hidden border-b border-border bg-[#101827] p-4 text-white';
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'group/thumb relative block aspect-video w-full cursor-zoom-in overflow-hidden border-b border-slate-200 bg-slate-100 p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue';
+      trigger.setAttribute('aria-label', `${copy.projects.previewImage}: ${project.title}`);
+
       const image = document.createElement('img');
       image.src = project.imageUrl;
       image.alt = project.title;
+      image.width = 1280;
+      image.height = 720;
       image.loading = 'lazy';
       image.decoding = 'async';
-      image.className = 'h-40 w-full rounded-xl object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]';
-      visual.append(image);
-      topWrapper.append(visual);
+      image.className = 'h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-105';
+
+      const zoomBadge = document.createElement('span');
+      zoomBadge.className = 'pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 bg-white/95 text-navy opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible/thumb:opacity-100';
+      zoomBadge.setAttribute('aria-hidden', 'true');
+      zoomBadge.append(createExpandIcon());
+
+      trigger.addEventListener('click', () => {
+        openProjectLightbox({
+          src: project.imageUrl,
+          title: project.title,
+          category: project.category,
+          trigger
+        });
+      });
+
+      trigger.append(image, zoomBadge);
+      topWrapper.append(trigger);
     } else if (savedVisual) {
       topWrapper.append(savedVisual.cloneNode(true));
     } else {
       const visual = document.createElement('div');
-      visual.className = 'flex min-h-[10.5rem] flex-col justify-between border-b border-border bg-[#101827] p-3.5 font-mono text-white';
+      visual.className = 'flex aspect-video min-h-[10.5rem] flex-col justify-between border-b border-slate-200 bg-[#101827] p-4 font-mono text-white';
       const headerBar = document.createElement('div');
       headerBar.className = 'flex items-center justify-between gap-2';
       headerBar.append(
@@ -296,7 +396,6 @@ function renderExperience(experiences) {
   experienceList.classList.remove('hidden');
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
 const EXPERTISE_ICON_DEFS = {
   server: [
     ['rect', { x: '2', y: '3', width: '20', height: '7', rx: '2' }],
@@ -934,6 +1033,7 @@ function applyLanguage(lang, { persist = true, rerenderContent = true } = {}) {
     const isOpen = !navMenu.classList.contains('hidden');
     navToggle.setAttribute('aria-label', isOpen ? copy.nav.menuClose : copy.nav.menuOpen);
   }
+  lightboxCloseBtn?.setAttribute('aria-label', copy.projects.closePreview);
 
   if (rerenderContent) {
     if (loadedContent) {
