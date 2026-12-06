@@ -16,14 +16,21 @@ export async function generateAndDownloadCV({ content = null, lang = null } = {}
     || 'Muhammad Abdul Rasyid';
   const safeFileSlug = fullName.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'Portfolio';
 
+  const headers = site?.headers || {};
+  const pickHeader = (enKey, idKey, fallback) => {
+    const raw = isIndonesian ? (headers[idKey] || headers[enKey]) : headers[enKey];
+    const normalized = typeof raw === 'string' ? raw.replace(/[\r\n]+/g, ' ').trim() : '';
+    return normalized || fallback;
+  };
+
   const cvText = isIndonesian
     ? {
         summaryHeading: 'Ringkasan Profesional',
         summaryFallback: 'Systems engineer dengan keahlian di mikrokontroler embedded, virtualisasi Proxmox VE, routing multi-subnet MikroTik, dan infrastruktur Linux.',
-        experienceHeading: 'Pengalaman Profesional',
-        projectsHeading: 'Proyek Rekayasa Pilihan',
-        expertiseHeading: 'Keahlian Teknis Utama',
-        certificatesHeading: 'Sertifikat & Pelatihan',
+        experienceHeading: pickHeader('experienceHeadingEn', 'experienceHeadingId', 'Pengalaman Profesional'),
+        projectsHeading: pickHeader('projectsHeadingEn', 'projectsHeadingId', 'Proyek Rekayasa Pilihan'),
+        expertiseHeading: pickHeader('expertiseHeadingEn', 'expertiseHeadingId', 'Keahlian Teknis Utama'),
+        certificatesHeading: pickHeader('certificatesHeadingMainEn', 'certificatesHeadingMainId', 'Sertifikat & Pelatihan'),
         credentialLabel: 'Nomor Sertifikat',
         viewCertificate: 'Lihat sertifikat',
         verifyOnline: 'Verifikasi online',
@@ -33,10 +40,10 @@ export async function generateAndDownloadCV({ content = null, lang = null } = {}
     : {
         summaryHeading: 'Professional Summary',
         summaryFallback: 'Systems engineer with expertise across embedded microcontrollers, Proxmox VE virtualization, multi-subnet MikroTik routing, and Linux infrastructure.',
-        experienceHeading: 'Professional Experience',
-        projectsHeading: 'Featured Technical Projects',
-        expertiseHeading: 'Core Technical Proficiencies',
-        certificatesHeading: 'Certificates & Course Completions',
+        experienceHeading: pickHeader('experienceHeadingEn', 'experienceHeadingId', 'Professional Experience'),
+        projectsHeading: pickHeader('projectsHeadingEn', 'projectsHeadingId', 'Featured Technical Projects'),
+        expertiseHeading: pickHeader('expertiseHeadingEn', 'expertiseHeadingId', 'Core Technical Proficiencies'),
+        certificatesHeading: pickHeader('certificatesHeadingMainEn', 'certificatesHeadingMainId', 'Certificates & Course Completions'),
         credentialLabel: 'Credential ID',
         viewCertificate: 'View certificate',
         verifyOnline: 'Verify online',
@@ -161,11 +168,14 @@ export async function generateAndDownloadCV({ content = null, lang = null } = {}
   };
 
   const sectionHeader = (title) => {
-    ensureSpace(GAP.lg + lh(SIZE.section) + GAP.sm + 20); // keep header with its content
-    y += GAP.lg;
     font('bold', SIZE.section, NAVY);
-    y += lh(SIZE.section);
-    drawLine(title.toUpperCase(), MARGIN_X);
+    const titleLines = doc.splitTextToSize(clean(title).toUpperCase(), CONTENT_W);
+    ensureSpace(GAP.lg + titleLines.length * lh(SIZE.section) + GAP.sm + 20); // keep header with its content
+    y += GAP.lg;
+    titleLines.forEach((line) => {
+      y += lh(SIZE.section);
+      drawLine(line, MARGIN_X);
+    });
     y += 1.8;
     doc.setDrawColor(...BLUE);
     doc.setLineWidth(0.6);

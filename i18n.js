@@ -273,7 +273,7 @@ const TRANSLATIONS = {
   }
 };
 
-const DYNAMIC_ID_TRANSLATIONS = {
+export const DYNAMIC_ID_TRANSLATIONS = {
   projects: {
     'project-proxmox-automation': {
       title: 'Otomasi Proxmox dengan Bash',

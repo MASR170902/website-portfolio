@@ -16,6 +16,7 @@ import {
   deleteContentItem,
   listContent,
   reorderContentItems,
+  restoreAllContent,
   updateContentItem,
   updateSiteContent
 } from './database.js';
@@ -74,7 +75,7 @@ class SQLiteSessionStore extends session.Store {
     try {
       const expiresAt = value.cookie?.expires
         ? new Date(value.cookie.expires).getTime()
-        : Date.now() + (value.cookie?.maxAge ?? 8 * 60 * 60 * 1000);
+        : Date.now() + (value.cookie?.maxAge ?? 24 * 60 * 60 * 1000);
       this.setStatement.run(sid, JSON.stringify(value), expiresAt);
       callback(null);
     } catch (error) {
@@ -86,7 +87,7 @@ class SQLiteSessionStore extends session.Store {
     try {
       const expiresAt = value.cookie?.expires
         ? new Date(value.cookie.expires).getTime()
-        : Date.now() + (value.cookie?.maxAge ?? 8 * 60 * 60 * 1000);
+        : Date.now() + (value.cookie?.maxAge ?? 24 * 60 * 60 * 1000);
       this.touchStatement.run(expiresAt, sid);
       callback(null);
     } catch (error) {
@@ -360,6 +361,29 @@ function validateRecord(type, input, id) {
   };
 }
 
+function validateRestorePayload(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new Error('Backup file must contain a JSON object.');
+  }
+  const site = validateSitePayload(input.site);
+  const restored = { site };
+  for (const type of VALID_TYPES) {
+    const items = input[type];
+    if (!Array.isArray(items) || items.length > 100) {
+      throw new Error(`Backup "${type}" must be a list with at most 100 items.`);
+    }
+    const seenIds = new Set();
+    restored[type] = items.map((item) => {
+      const rawId = typeof item?.id === 'string' && ID_PATTERN.test(item.id) && !seenIds.has(item.id)
+        ? item.id
+        : crypto.randomUUID();
+      seenIds.add(rawId);
+      return validateRecord(type, item, rawId);
+    });
+  }
+  return restored;
+}
+
 function isValidCsrfToken(expected, provided) {
   if (typeof expected !== 'string' || typeof provided !== 'string') return false;
   const expectedBuffer = Buffer.from(expected);
@@ -437,16 +461,17 @@ export function createApp({
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
     next();
   });
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '2mb' }));
   app.use(session({
     name: 'portfolio_admin',
     secret: env.SESSION_SECRET,
     store: new SQLiteSessionStore(db),
     resave: false,
+    rolling: true,
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      maxAge: 8 * 60 * 60 * 1000,
+      maxAge: 24 * 60 * 60 * 1000,
       sameSite: 'strict',
       secure: env.NODE_ENV === 'production'
     }
@@ -573,6 +598,27 @@ export function createApp({
     res.send(payload);
   });
   app.get('/api/admin/content', requireAdmin, (_req, res) => res.json(listContent(db)));
+
+  app.get('/api/admin/backup', requireAdmin, (_req, res) => {
+    const snapshot = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      ...listContent(db)
+    };
+    const dateStamp = snapshot.exportedAt.slice(0, 10);
+    res.setHeader('Content-Disposition', `attachment; filename="portfolio-backup-${dateStamp}.json"`);
+    res.json(snapshot);
+  });
+
+  app.post('/api/admin/restore', requireAdmin, requireCsrf, (req, res) => {
+    try {
+      const validated = validateRestorePayload(req.body);
+      const restored = restoreAllContent(db, validated);
+      res.json(restored);
+    } catch (error) {
+      res.status(400).json({ error: error.message });
+    }
+  });
 
   app.put('/api/admin/site', requireAdmin, requireCsrf, (req, res) => {
     try {

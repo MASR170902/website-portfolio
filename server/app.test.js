@@ -348,12 +348,69 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin');
   assert.match(response.headers.get('content-security-policy'), /default-src 'none'/);
 
+  // Backup export & atomic restore tests
+  response = await get('/api/admin/backup', { headers: { cookie } });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-disposition'), /^attachment; filename="portfolio-backup-/);
+  const backupSnapshot = await response.json();
+  assert.equal(backupSnapshot.version, 1);
+  assert.ok(backupSnapshot.exportedAt);
+  assert.ok(Array.isArray(backupSnapshot.projects));
+
+  // Invalid restore rejected without mutating existing DB
+  response = await get('/api/admin/restore', {
+    method: 'POST',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify({
+      ...backupSnapshot,
+      site: {
+        ...backupSnapshot.site,
+        contact: { ...backupSnapshot.site.contact, email: 'bad-email' }
+      }
+    })
+  });
+  assert.equal(response.status, 400);
+
+  // Valid restore updates content atomically
+  const modifiedSnapshot = {
+    ...backupSnapshot,
+    site: {
+      ...backupSnapshot.site,
+      hero: { ...backupSnapshot.site.hero, fullName: 'Restored Portfolio Owner' }
+    }
+  };
+  response = await get('/api/admin/restore', {
+    method: 'POST',
+    headers: {
+      cookie,
+      'content-type': 'application/json',
+      'x-csrf-token': session.csrfToken
+    },
+    body: JSON.stringify(modifiedSnapshot)
+  });
+  assert.equal(response.status, 200);
+  const afterRestoreRes = await get('/api/content');
+  const afterRestore = await afterRestoreRes.json();
+  assert.equal(afterRestore.site.hero.fullName, 'Restored Portfolio Owner');
+
   response = await get('/api/auth/logout', {
     method: 'POST',
     headers: { cookie, 'x-csrf-token': session.csrfToken }
   });
   assert.equal(response.status, 204);
   response = await get('/api/admin/content', { headers: { cookie } });
+  assert.equal(response.status, 401);
+  response = await get('/api/admin/backup', { headers: { cookie } });
+  assert.equal(response.status, 401);
+  response = await get('/api/admin/restore', {
+    method: 'POST',
+    headers: { cookie, 'content-type': 'application/json' },
+    body: JSON.stringify(backupSnapshot)
+  });
   assert.equal(response.status, 401);
   response = await get('/api/admin/site', {
     method: 'PUT',
@@ -364,7 +421,7 @@ test('admin can manage synchronized portfolio content and safely upload files', 
   response = await get('/api/admin/content/expertises/reorder', {
     method: 'PUT',
     headers: { cookie, 'content-type': 'application/json' },
-    body: JSON.stringify({ ids: [] })
+    body: JSON.stringify({ orderedIds: [] })
   });
   assert.equal(response.status, 401);
 });

@@ -1,3 +1,5 @@
+import { DYNAMIC_ID_TRANSLATIONS } from './i18n.js';
+
 const LIST_TYPES = {
   projects: 'Proyek',
   experiences: 'Pengalaman',
@@ -45,11 +47,54 @@ export async function renderAdminPage() {
   let csrfToken = '';
   let activeTab = 'projects';
   let activeId = '';
+  let keepAliveTimer = null;
   let content = { projects: [], experiences: [], expertises: [], certificates: [], site: null };
 
   const shell = document.createElement('main');
   shell.className = 'mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8';
-  document.body.append(shell);
+
+  const toastRegion = document.createElement('div');
+  toastRegion.className = 'pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(92vw,380px)] flex-col gap-2';
+  toastRegion.setAttribute('aria-live', 'polite');
+
+  document.body.append(shell, toastRegion);
+
+  const showToast = (message, variant = 'success') => {
+    if (!message) return;
+    const palette =
+      variant === 'error'
+        ? 'border-red-200 bg-red-50 text-red-900'
+        : variant === 'info'
+          ? 'border-blue/25 bg-white text-navy'
+          : 'border-emerald-200 bg-emerald-50 text-emerald-950';
+
+    const toast = document.createElement('div');
+    toast.className = `pointer-events-auto flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${palette}`;
+    toast.setAttribute('role', variant === 'error' ? 'alert' : 'status');
+
+    const msg = text('p', 'min-w-0 flex-1 leading-snug', message);
+    const closeBtn = text(
+      'button',
+      'shrink-0 rounded-md px-1.5 py-0.5 text-xs font-bold opacity-70 transition-opacity hover:opacity-100',
+      '×'
+    );
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Tutup notifikasi');
+
+    const removeToast = () => toast.remove();
+    closeBtn.addEventListener('click', removeToast);
+    toast.append(msg, closeBtn);
+    toastRegion.append(toast);
+
+    setTimeout(removeToast, variant === 'error' ? 6500 : 4200);
+  };
+
+  const stopKeepAlive = () => {
+    if (keepAliveTimer) {
+      clearInterval(keepAliveTimer);
+      keepAliveTimer = null;
+    }
+  };
 
   const request = async (url, options = {}) => {
     const headers = new Headers(options.headers || {});
@@ -65,16 +110,37 @@ export async function renderAdminPage() {
       credentials: 'same-origin'
     });
     if (response.status === 204) return null;
-    const body = await response.json();
-    if (!response.ok) throw new Error(body.error || 'The request could not be completed.');
+    let body = {};
+    try {
+      body = await response.json();
+    } catch {
+      body = {};
+    }
+    if (!response.ok) {
+      const error = new Error(body.error || `Permintaan gagal (${response.status}).`);
+      error.status = response.status;
+      throw error;
+    }
     return body;
   };
 
-  const status = text('p', 'mt-4 text-sm font-medium text-blue', '');
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
+  const startKeepAlive = () => {
+    stopKeepAlive();
+    keepAliveTimer = setInterval(async () => {
+      try {
+        const auth = await request('/api/auth/session');
+        if (auth.csrfToken) csrfToken = auth.csrfToken;
+        if (!auth.authenticated) {
+          stopKeepAlive();
+          showToast('Sesi login telah berakhir. Simpan salinan perubahan Anda lalu masuk kembali.', 'error');
+        }
+      } catch {
+        // Ignore transient network hiccups during background keep-alive
+      }
+    }, 10 * 60 * 1000);
+  };
 
-  const pageHeader = () => {
+  const pageHeader = ({ authenticated = false } = {}) => {
     const header = document.createElement('header');
     header.className = 'mb-8 flex flex-wrap items-center justify-between gap-4';
     const titleGroup = document.createElement('div');
@@ -82,16 +148,101 @@ export async function renderAdminPage() {
       text('p', 'text-xs font-bold uppercase tracking-[0.25em] text-blue', 'Portfolio CMS'),
       text('h1', 'mt-2 text-2xl font-black tracking-tight text-navy sm:text-3xl', 'Kelola seluruh konten website')
     );
+
+    const actions = document.createElement('div');
+    actions.className = 'flex flex-wrap items-center gap-2';
+
+    if (authenticated) {
+      const exportBtn = text(
+        'button',
+        'rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-semibold text-navy transition-colors hover:border-blue hover:text-blue disabled:opacity-60 sm:text-sm',
+        'Export Backup (JSON)'
+      );
+      exportBtn.type = 'button';
+      exportBtn.addEventListener('click', async () => {
+        exportBtn.disabled = true;
+        exportBtn.textContent = 'Mengunduh...';
+        try {
+          const snapshot = await request('/api/admin/backup');
+          const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON berhasil diunduh.', 'success');
+        } catch (error) {
+          showToast(error.message, 'error');
+        } finally {
+          exportBtn.disabled = false;
+          exportBtn.textContent = 'Export Backup (JSON)';
+        }
+      });
+
+      const restoreInput = document.createElement('input');
+      restoreInput.type = 'file';
+      restoreInput.accept = 'application/json,.json';
+      restoreInput.className = 'hidden';
+
+      const importBtn = text(
+        'button',
+        'rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-semibold text-navy transition-colors hover:border-blue hover:text-blue disabled:opacity-60 sm:text-sm',
+        'Import / Restore (JSON)'
+      );
+      importBtn.type = 'button';
+      importBtn.addEventListener('click', () => restoreInput.click());
+
+      restoreInput.addEventListener('change', async () => {
+        const file = restoreInput.files?.[0];
+        restoreInput.value = '';
+        if (!file) return;
+        let parsed;
+        try {
+          parsed = JSON.parse(await file.text());
+        } catch {
+          showToast('File backup bukan format JSON yang valid.', 'error');
+          return;
+        }
+        if (!window.confirm('Pulihkan seluruh konten website dari file backup JSON ini? Data saat ini akan diganti dengan isi backup.')) {
+          return;
+        }
+        importBtn.disabled = true;
+        importBtn.textContent = 'Memulihkan...';
+        try {
+          await request('/api/admin/restore', {
+            method: 'POST',
+            body: JSON.stringify(parsed)
+          });
+          activeId = '';
+          showToast('Seluruh konten website berhasil dipulihkan dari backup JSON.', 'success');
+          await renderDashboard();
+        } catch (error) {
+          showToast(error.message, 'error');
+        } finally {
+          importBtn.disabled = false;
+          importBtn.textContent = 'Import / Restore (JSON)';
+        }
+      });
+
+      actions.append(exportBtn, importBtn, restoreInput);
+    }
+
     const home = document.createElement('a');
     home.href = '/';
-    home.className = 'rounded-xl border border-border bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-blue hover:text-blue';
+    home.className = 'rounded-xl border border-border bg-white px-4 py-2 text-xs font-semibold text-navy transition-colors hover:border-blue hover:text-blue sm:text-sm';
     home.textContent = 'Kembali ke website';
-    header.append(titleGroup, home);
+    actions.append(home);
+
+    header.append(titleGroup, actions);
     return header;
   };
 
   const renderLogin = () => {
-    shell.replaceChildren(pageHeader());
+    stopKeepAlive();
+    shell.replaceChildren(pageHeader({ authenticated: false }));
     const panel = document.createElement('section');
     panel.className = 'mx-auto max-w-md rounded-2xl border border-border bg-white p-6 shadow-soft sm:p-8';
     panel.append(
@@ -130,6 +281,7 @@ export async function renderAdminPage() {
       event.preventDefault();
       error.classList.add('hidden');
       submit.disabled = true;
+      submit.textContent = 'Memeriksa...';
       try {
         const result = await request('/api/auth/login', {
           method: 'POST',
@@ -139,17 +291,20 @@ export async function renderAdminPage() {
           })
         });
         csrfToken = result.csrfToken;
+        showToast('Berhasil masuk ke dashboard admin.', 'success');
         await renderDashboard();
       } catch (requestError) {
         error.textContent = requestError.message;
         error.classList.remove('hidden');
+        showToast(requestError.message, 'error');
       } finally {
         submit.disabled = false;
+        submit.textContent = 'Masuk';
         password.value = '';
       }
     });
     panel.append(form);
-    shell.append(panel, status);
+    shell.append(panel);
     username.focus();
   };
 
@@ -207,6 +362,108 @@ export async function renderAdminPage() {
       return input;
     };
 
+    const addImageManager = ({
+      labelText,
+      fileInputName,
+      hiddenInputName,
+      currentUrl = '',
+      accept = 'image/png,image/jpeg,image/webp',
+      help = '',
+      defaultUrl = '',
+      emptyLabel = 'Belum ada gambar terpasang.',
+      removeLabel = 'Hapus Gambar',
+      previewAspectClass = 'aspect-video w-56 object-cover object-top',
+      openFileUrl = '',
+      openFileLabel = 'Lihat file saat ini ↗'
+    }) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'rounded-xl border border-border bg-slate-50/70 p-4 space-y-3';
+      wrapper.append(text('p', 'text-sm font-semibold text-navy', labelText));
+
+      const hiddenInput = addField('', hiddenInputName, currentUrl, { type: 'hidden', target: wrapper });
+
+      const previewBox = document.createElement('div');
+      previewBox.className = 'flex flex-wrap items-center gap-4';
+
+      const previewImg = document.createElement('img');
+      previewImg.alt = `Pratinjau ${labelText}`;
+      previewImg.className = `${previewAspectClass} rounded-xl border border-slate-200 bg-slate-100`;
+
+      const emptyNote = text('p', 'text-xs italic text-muted', emptyLabel);
+      const controls = document.createElement('div');
+      controls.className = 'flex flex-wrap items-center gap-2';
+
+      const removeBtn = text(
+        'button',
+        'rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50',
+        removeLabel
+      );
+      removeBtn.type = 'button';
+
+      let localObjectUrl = '';
+      const revokeLocal = () => {
+        if (localObjectUrl) {
+          URL.revokeObjectURL(localObjectUrl);
+          localObjectUrl = '';
+        }
+      };
+
+      const renderPreviewState = (src) => {
+        const hasSrc = Boolean(src);
+        previewImg.classList.toggle('hidden', !hasSrc);
+        if (hasSrc) previewImg.src = src;
+        else previewImg.removeAttribute('src');
+        emptyNote.classList.toggle('hidden', hasSrc);
+        const isDefaultOnly = Boolean(defaultUrl) && src === defaultUrl && !localObjectUrl;
+        removeBtn.classList.toggle('hidden', !hasSrc || isDefaultOnly);
+      };
+
+      previewBox.append(previewImg, emptyNote);
+      wrapper.append(previewBox);
+
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.name = fileInputName;
+      fileInput.accept = accept;
+      fileInput.className = 'block w-full rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-normal text-navy file:mr-3 file:rounded-lg file:border-0 file:bg-blue/10 file:px-3 file:py-1.5 file:font-semibold file:text-blue hover:file:bg-blue/20';
+
+      fileInput.addEventListener('change', () => {
+        revokeLocal();
+        const file = fileInput.files?.[0];
+        if (file) {
+          localObjectUrl = URL.createObjectURL(file);
+          renderPreviewState(localObjectUrl);
+        } else {
+          renderPreviewState(hiddenInput.value);
+        }
+      });
+
+      removeBtn.addEventListener('click', () => {
+        revokeLocal();
+        fileInput.value = '';
+        hiddenInput.value = defaultUrl;
+        renderPreviewState(defaultUrl);
+        showToast(defaultUrl ? 'Foto dikembalikan ke gambar bawaan. Klik Simpan untuk menerapkan.' : 'Gambar ditandai untuk dihapus. Klik Simpan untuk menerapkan.', 'info');
+      });
+
+      controls.append(removeBtn);
+      if (openFileUrl) {
+        const currentLink = document.createElement('a');
+        currentLink.href = openFileUrl;
+        currentLink.target = '_blank';
+        currentLink.rel = 'noopener noreferrer';
+        currentLink.className = 'rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-blue hover:border-blue';
+        currentLink.textContent = openFileLabel;
+        controls.append(currentLink);
+      }
+
+      wrapper.append(fileInput, controls);
+      if (help) wrapper.append(text('p', 'text-xs text-muted', help));
+      renderPreviewState(currentUrl);
+      form.append(wrapper);
+      return { fileInput, hiddenInput };
+    };
+
     const addSectionHeading = (title, subtitle = '') => {
       const box = document.createElement('div');
       box.className = 'border-t border-border/80 pt-4 first:border-t-0 first:pt-0';
@@ -232,7 +489,7 @@ export async function renderAdminPage() {
       return request('/api/admin/uploads', { method: 'POST', body });
     };
 
-    return { addField, addSectionHeading, addPairRow, valueOf, uploadFile };
+    return { addField, addImageManager, addSectionHeading, addPairRow, valueOf, uploadFile };
   };
 
   const renderSiteEditor = (panel) => {
@@ -249,7 +506,7 @@ export async function renderAdminPage() {
 
     const form = document.createElement('form');
     form.className = 'mt-5 space-y-5';
-    const { addField, addSectionHeading, addPairRow, valueOf, uploadFile } = createFormHelpers(form);
+    const { addField, addImageManager, addSectionHeading, addPairRow, valueOf, uploadFile } = createFormHelpers(form);
 
     if (activeTab === 'hero') {
       addSectionHeading('Identitas & Lokasi');
@@ -296,14 +553,15 @@ export async function renderAdminPage() {
       );
 
       addSectionHeading('Foto Profil (Website & CV PDF)');
-      addField('Unggah Foto Profil Baru (opsional)', 'about_portraitFile', '', {
-        file: true,
-        accept: 'image/png,image/jpeg,image/webp',
-        help: `Saat ini: ${about.portraitUrl || './profil.webp'}. Kosongkan jika tidak ingin mengganti foto.`
-      });
-      addField('Path Foto Profil', 'about_portraitUrl', about.portraitUrl || './profil.webp', {
-        maxLength: 2048,
-        help: 'Gunakan ./profil.webp untuk kembali ke foto bawaan.'
+      addImageManager({
+        labelText: 'Foto Profil Saat Ini',
+        fileInputName: 'about_portraitFile',
+        hiddenInputName: 'about_portraitUrl',
+        currentUrl: about.portraitUrl || './profil.webp',
+        defaultUrl: './profil.webp',
+        removeLabel: 'Reset ke Foto Bawaan',
+        previewAspectClass: 'h-28 w-20 object-cover object-top',
+        help: 'Unggah JPG/PNG/WebP untuk mengganti foto profil di website & CV PDF.'
       });
 
       addSectionHeading('3 Pilar Kompetensi');
@@ -338,7 +596,7 @@ export async function renderAdminPage() {
         ['Pesan Pembuka WhatsApp (ID)', 'contact_whatsappMessageId', contact.whatsappMessageId, { maxLength: 400 }]
       );
 
-      addSectionHeading('Judul & Subjudul Setiap Section');
+      addSectionHeading('Judul & Subjudul Setiap Section (Web & CV PDF)');
       addPairRow(
         ['Judul Proyek (EN)', 'hdr_projectsHeadingEn', headers.projectsHeadingEn, { required: true }],
         ['Judul Proyek (ID)', 'hdr_projectsHeadingId', headers.projectsHeadingId]
@@ -368,8 +626,8 @@ export async function renderAdminPage() {
         ['Judul Utama Sertifikat (ID)', 'hdr_certificatesHeadingMainId', headers.certificatesHeadingMainId]
       );
       addPairRow(
-        ['Sub-judul Abu Sertifikat (EN)', 'hdr_certificatesHeadingMutedEn', headers.certificatesHeadingMutedEn, { required: true }],
-        ['Sub-judul Abu Sertifikat (ID)', 'hdr_certificatesHeadingMutedId', headers.certificatesHeadingMutedId]
+        ['Subjudul Lanjutan Sertifikat (EN)', 'hdr_certificatesHeadingMutedEn', headers.certificatesHeadingMutedEn, { required: true }],
+        ['Subjudul Lanjutan Sertifikat (ID)', 'hdr_certificatesHeadingMutedId', headers.certificatesHeadingMutedId]
       );
       addPairRow(
         ['Judul Kontak (EN)', 'hdr_contactHeadingEn', headers.contactHeadingEn, { required: true }],
@@ -390,7 +648,9 @@ export async function renderAdminPage() {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       formError.classList.add('hidden');
+      const hasFile = Boolean(form.elements.namedItem('about_portraitFile')?.files?.[0]);
       save.disabled = true;
+      save.textContent = hasFile ? 'Mengunggah & Menyimpan...' : 'Menyimpan...';
       try {
         const nextSite = structuredClone(site);
         if (activeTab === 'hero') {
@@ -466,13 +726,15 @@ export async function renderAdminPage() {
           method: 'PUT',
           body: JSON.stringify(nextSite)
         });
-        status.textContent = `Pengaturan "${SITE_TABS[activeTab]}" berhasil disimpan dan tersinkron.`;
+        showToast(`Pengaturan "${SITE_TABS[activeTab]}" berhasil disimpan.`, 'success');
         await renderDashboard();
       } catch (error) {
         formError.textContent = error.message;
         formError.classList.remove('hidden');
+        showToast(error.message, 'error');
       } finally {
         save.disabled = false;
+        save.textContent = 'Simpan Pengaturan';
       }
     });
 
@@ -483,14 +745,16 @@ export async function renderAdminPage() {
     try {
       await loadContent();
     } catch (error) {
-      if (error.message.includes('log in')) {
+      if (error.status === 401 || error.message.includes('log in')) {
         renderLogin();
         return;
       }
       throw error;
     }
 
-    shell.replaceChildren(pageHeader());
+    startKeepAlive();
+    shell.replaceChildren(pageHeader({ authenticated: true }));
+
     const toolbar = document.createElement('div');
     toolbar.className = 'mb-5 flex flex-wrap items-center justify-between gap-4';
     const tabs = document.createElement('div');
@@ -512,6 +776,7 @@ export async function renderAdminPage() {
       });
       tabs.append(tab);
     });
+
     const logout = text('button', 'rounded-xl border border-border bg-white px-4 py-2 text-xs font-semibold text-navySoft hover:border-red-300 hover:text-red-700 sm:text-sm', 'Keluar');
     logout.type = 'button';
     logout.addEventListener('click', async () => {
@@ -519,9 +784,10 @@ export async function renderAdminPage() {
         await request('/api/auth/logout', { method: 'POST' });
         const auth = await request('/api/auth/session');
         csrfToken = auth.csrfToken;
+        showToast('Anda telah keluar dari panel admin.', 'info');
         renderLogin();
       } catch (error) {
-        status.textContent = error.message;
+        showToast(error.message, 'error');
       }
     });
     toolbar.append(tabs, logout);
@@ -530,7 +796,7 @@ export async function renderAdminPage() {
       const sitePanel = document.createElement('section');
       sitePanel.className = 'rounded-2xl border border-border bg-white p-5 shadow-soft sm:p-6';
       renderSiteEditor(sitePanel);
-      shell.append(toolbar, sitePanel, status);
+      shell.append(toolbar, sitePanel);
       return;
     }
 
@@ -563,10 +829,10 @@ export async function renderAdminPage() {
           method: 'PUT',
           body: JSON.stringify({ orderedIds: reordered })
         });
-        status.textContent = 'Urutan konten diperbarui.';
+        showToast('Urutan tampil berhasil diperbarui.', 'success');
         await renderDashboard();
       } catch (error) {
-        status.textContent = error.message;
+        showToast(error.message, 'error');
       }
     };
 
@@ -603,11 +869,11 @@ export async function renderAdminPage() {
         if (!window.confirm(`Hapus "${entry.title}"?`)) return;
         try {
           await request(`/api/admin/content/${activeTab}/${encodeURIComponent(entry.id)}`, { method: 'DELETE' });
-          activeId = '';
-          status.textContent = 'Konten berhasil dihapus.';
+          if (activeId === entry.id) activeId = '';
+          showToast(`"${entry.title}" berhasil dihapus.`, 'success');
           await renderDashboard();
         } catch (error) {
-          status.textContent = error.message;
+          showToast(error.message, 'error');
         }
       });
       row.append(edit, orderBtns, remove);
@@ -626,45 +892,50 @@ export async function renderAdminPage() {
     );
     const form = document.createElement('form');
     form.className = 'mt-5 space-y-4';
-    const { addField, addPairRow, valueOf, uploadFile } = createFormHelpers(form);
+    const { addField, addImageManager, addPairRow, valueOf, uploadFile } = createFormHelpers(form);
 
     if (activeTab === 'projects') {
+      const seedId = DYNAMIC_ID_TRANSLATIONS.projects?.[selected?.id] || {};
       addPairRow(
         ['Nama proyek (EN)', 'title', selected?.title, { required: true }],
-        ['Nama proyek (ID, opsional)', 'titleId', selected?.titleId]
+        ['Nama proyek (ID, opsional)', 'titleId', selected?.titleId || seedId.title || '']
       );
       addPairRow(
         ['Kategori (EN)', 'category', selected?.category, { required: true }],
-        ['Kategori (ID, opsional)', 'categoryId', selected?.categoryId]
+        ['Kategori (ID, opsional)', 'categoryId', selected?.categoryId || seedId.category || '']
       );
       addPairRow(
         ['Deskripsi (EN)', 'description', selected?.description, { multiline: true, rows: 4, required: true }],
-        ['Deskripsi (ID, opsional)', 'descriptionId', selected?.descriptionId, { multiline: true, rows: 4 }]
+        ['Deskripsi (ID, opsional)', 'descriptionId', selected?.descriptionId || seedId.description || '', { multiline: true, rows: 4 }]
       );
       addField('Teknologi / tag (satu per baris)', 'tags', arrayToLines(selected?.tags), { multiline: true, rows: 3 });
       addField('Tautan (satu per baris: Label | URL)', 'links', (selected?.links || []).map((link) => `${link.label} | ${link.url}`).join('\n'), { multiline: true, rows: 2 });
-      addField('Gambar sampul (opsional)', 'projectImage', '', {
-        file: true,
-        accept: 'image/png,image/jpeg,image/webp',
-        help: 'PNG, JPEG, atau WebP. Kosongkan jika ingin menggunakan sampul kategori.'
+      addImageManager({
+        labelText: 'Gambar sampul / thumbnail proyek (opsional)',
+        fileInputName: 'projectImage',
+        hiddenInputName: 'imageUrl',
+        currentUrl: selected?.imageUrl || '',
+        emptyLabel: 'Belum ada gambar; kartu menggunakan tampilan diagram/kategori bawaan.',
+        removeLabel: 'Hapus Gambar Sampul',
+        help: 'PNG, JPEG, atau WebP (maks 20 MB). Ganti atau hapus tanpa mengubah teks proyek.'
       });
-      addField('', 'imageUrl', selected?.imageUrl, { type: 'hidden' });
     } else if (activeTab === 'experiences') {
+      const seedId = DYNAMIC_ID_TRANSLATIONS.experiences?.[selected?.id] || {};
       addPairRow(
         ['Jabatan (EN)', 'title', selected?.title, { required: true }],
-        ['Jabatan (ID, opsional)', 'titleId', selected?.titleId]
+        ['Jabatan (ID, opsional)', 'titleId', selected?.titleId || seedId.title || '']
       );
       addPairRow(
         ['Perusahaan / klien (EN)', 'company', selected?.company, { required: true }],
-        ['Perusahaan / klien (ID, opsional)', 'companyId', selected?.companyId]
+        ['Perusahaan / klien (ID, opsional)', 'companyId', selected?.companyId || seedId.company || '']
       );
       addPairRow(
         ['Periode (EN)', 'period', selected?.period, { required: true, maxLength: 100 }],
-        ['Periode (ID, opsional)', 'periodId', selected?.periodId, { maxLength: 100 }]
+        ['Periode (ID, opsional)', 'periodId', selected?.periodId || seedId.period || '', { maxLength: 100 }]
       );
       addPairRow(
         ['Uraian pengalaman (EN, satu poin per baris)', 'bullets', arrayToLines(selected?.bullets), { multiline: true, rows: 6 }],
-        ['Uraian pengalaman (ID, opsional)', 'bulletsId', arrayToLines(selected?.bulletsId), { multiline: true, rows: 6 }]
+        ['Uraian pengalaman (ID, opsional)', 'bulletsId', arrayToLines(selected?.bulletsId?.length ? selected.bulletsId : seedId.bullets), { multiline: true, rows: 6 }]
       );
     } else if (activeTab === 'expertises') {
       addPairRow(
@@ -678,17 +949,18 @@ export async function renderAdminPage() {
       );
       addField('Teknologi / tag (satu per baris)', 'tags', arrayToLines(selected?.tags), { multiline: true, rows: 3 });
     } else {
+      const seedId = DYNAMIC_ID_TRANSLATIONS.certificates?.[selected?.id] || {};
       addField('Nama sertifikat / kursus', 'title', selected?.title, { required: true });
       addField('Penerbit', 'issuer', selected?.issuer, { required: true });
       addPairRow(
         ['Tanggal terbit (EN)', 'date', selected?.date, { maxLength: 80 }],
-        ['Tanggal terbit (ID, opsional)', 'dateId', selected?.dateId, { maxLength: 80 }]
+        ['Tanggal terbit (ID, opsional)', 'dateId', selected?.dateId || seedId.date || '', { maxLength: 80 }]
       );
       addField('Nomor sertifikat', 'credentialId', selected?.credentialId, { maxLength: 160 });
       addField('Tautan verifikasi (opsional)', 'verificationUrl', selected?.verificationUrl, { maxLength: 2048 });
       addPairRow(
         ['Catatan (EN, opsional)', 'note', selected?.note, { multiline: true, rows: 2 }],
-        ['Catatan (ID, opsional)', 'noteId', selected?.noteId, { multiline: true, rows: 2 }]
+        ['Catatan (ID, opsional)', 'noteId', selected?.noteId || seedId.note || '', { multiline: true, rows: 2 }]
       );
       addField('File sertifikat (PDF, JPEG, PNG, WebP)', 'certificateFile', '', {
         file: true,
@@ -696,13 +968,19 @@ export async function renderAdminPage() {
         required: !selected,
         help: selected ? 'Pilih file hanya jika ingin mengganti file sertifikat saat ini.' : 'File maksimal 20 MB.'
       });
-      addField('Gambar pratinjau (opsional)', 'certificatePreview', '', {
-        file: true,
-        accept: 'image/png,image/jpeg,image/webp',
-        help: 'Gunakan gambar sertifikat agar kartu terlihat langsung; file PDF tetap menjadi tautan utama.'
+      addImageManager({
+        labelText: 'Gambar pratinjau sertifikat (opsional)',
+        fileInputName: 'certificatePreview',
+        hiddenInputName: 'previewUrl',
+        currentUrl: selected?.previewUrl || '',
+        openFileUrl: selected?.fileUrl || '',
+        openFileLabel: 'Buka file sertifikat saat ini ↗',
+        emptyLabel: 'Belum ada gambar pratinjau; kartu memakai ikon PDF bawaan.',
+        removeLabel: 'Hapus Gambar Pratinjau',
+        previewAspectClass: 'h-36 w-52 object-contain',
+        help: 'Gunakan gambar pratinjau agar sertifikat tampil langsung; file utama (PDF/gambar) tetap utuh.'
       });
       addField('', 'fileUrl', selected?.fileUrl, { type: 'hidden' });
-      addField('', 'previewUrl', selected?.previewUrl, { type: 'hidden' });
       addField('', 'fileType', selected?.fileType, { type: 'hidden' });
     }
 
@@ -727,7 +1005,13 @@ export async function renderAdminPage() {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       formError.classList.add('hidden');
+      const hasFile = Boolean(
+        form.elements.namedItem('projectImage')?.files?.[0] ||
+        form.elements.namedItem('certificateFile')?.files?.[0] ||
+        form.elements.namedItem('certificatePreview')?.files?.[0]
+      );
       save.disabled = true;
+      save.textContent = hasFile ? 'Mengunggah & Menyimpan...' : 'Menyimpan...';
       try {
         let record;
         if (activeTab === 'projects') {
@@ -799,19 +1083,21 @@ export async function renderAdminPage() {
           body: JSON.stringify(record)
         });
         activeId = '';
-        status.textContent = 'Perubahan berhasil disimpan.';
+        showToast(selected ? 'Perubahan berhasil disimpan.' : 'Konten baru berhasil ditambahkan.', 'success');
         await renderDashboard();
       } catch (error) {
         formError.textContent = error.message;
         formError.classList.remove('hidden');
+        showToast(error.message, 'error');
       } finally {
         save.disabled = false;
+        save.textContent = 'Simpan';
       }
     });
 
     editorPanel.append(form);
     workspace.append(listPanel, editorPanel);
-    shell.append(toolbar, workspace, status);
+    shell.append(toolbar, workspace);
   };
 
   try {
@@ -820,7 +1106,7 @@ export async function renderAdminPage() {
     if (auth.authenticated) await renderDashboard();
     else renderLogin();
   } catch (error) {
-    shell.replaceChildren(pageHeader());
+    shell.replaceChildren(pageHeader({ authenticated: false }));
     const alert = text('p', 'rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800', `Panel admin tidak dapat dimuat: ${error.message}`);
     alert.setAttribute('role', 'alert');
     shell.append(alert);

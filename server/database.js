@@ -133,6 +133,24 @@ export function reorderContentItems(db, type, orderedIds) {
   });
 }
 
+export function restoreAllContent(db, validated) {
+  return transaction(db, () => {
+    db.prepare('DELETE FROM content_items').run();
+    const insertItem = db.prepare(
+      'INSERT INTO content_items (type, id, position, data) VALUES (?, ?, ?, ?)'
+    );
+    ['projects', 'experiences', 'expertises', 'certificates'].forEach((type) => {
+      (validated[type] || []).forEach((record, position) => {
+        insertItem.run(type, record.id, position, JSON.stringify(record));
+      });
+    });
+    db.prepare(
+      "INSERT INTO site_settings (key, data) VALUES ('site', ?) ON CONFLICT(key) DO UPDATE SET data = excluded.data"
+    ).run(JSON.stringify(validated.site));
+    return listContent(db);
+  });
+}
+
 export function createContentItem(db, type, record) {
   const insert = db.prepare(
     'INSERT INTO content_items (type, id, position, data) VALUES (?, ?, ?, ?)'
